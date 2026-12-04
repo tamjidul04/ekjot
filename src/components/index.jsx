@@ -84,7 +84,7 @@ export function KgProgress({ booked, threshold = 50 }) {
       <div className="meta">
         <span>{t(
           <><strong>{fmtKg(booked)}</strong> of {fmtKg(threshold)} booked</>,
-          <>{fmtKg(threshold)}-এর মধ্যে <strong>{fmtKg(booked)}</strong> বুক হয়েছে</>,
+          <>{fmtKg(threshold)}র মধ্যে <strong>{fmtKg(booked)}</strong> বুক হয়েছে</>,
         )}</span>
         <span>{full ? t('Batch full', 'ব্যাচ পূর্ণ') : t(`${fmtKg(threshold - booked)} to go`, `আরও ${fmtKg(threshold - booked)} বাকি`)}</span>
       </div>
