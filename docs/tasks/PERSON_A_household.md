@@ -85,13 +85,68 @@ report what you changed.
 
 ---
 
-## After the screens (Person A, Dec 4 night to Dec 5)
+## After the screens: Person A's final plan (Dec 4–5)
 
-The mockup is only 15% of the Round 1 score; the deck and the video carry the rest. Person A finished coding first, so these are yours while Person B finishes B1–B4.
+The mockup is 15% of the Round 1 score; the deck and the video carry the other 85%. Household A1–A6 are done, so Person A merges, fixes the deck, makes the video and submits.
 
-- [ ] **Merge `review-fixes` into `main`** (team name + updated prompts), so Person B builds from it.
-- [ ] **Open the PR `a-household` → `main`**, get Person B to click through, then merge. Check the live site.
-- [ ] **Video script (3 min max):** problem (30 s) → walk the live demo: list a crop + AI forecast + fair price → book 2.5 kg → batch fills → ops dispatches → pickup QR → farmer paid (2 min) → pilot plan and SDG 2.3 / 12.3 (30 s). Say that the AI values are demo values and Bangla screens are planned.
-- [ ] **Record** the live site (incognito, Reset demo first) with voice over. Upload to YouTube as Unlisted or Public.
-- [ ] **Deck:** upload `Ekjot Round1 Pitch.pdf` (now says The Kintsugi Crew) to Google Drive, sharing "Anyone with the link can view".
-- [ ] **Submit the four public links:** deck, video, GitHub repo, live mockup. Open each in an incognito window first.
+**Merge order** (any other order brings back the old name or old prompts):
+1. `review-fixes` → `main` ✔ done.
+2. `a-household` → `main` now. It also brings the বাংলা / English switch (already tested). If GitHub shows a conflict: `git pull origin main` on the branch, fix, push.
+3. Person B starts `b-grower-ops` from the new `main`.
+4. `b-grower-ops` → `main` after you click through Person B's screens (by about 2 am).
+
+| Time | Person A |
+|---|---|
+| Now – 11 pm | Merge step 2, check the live site |
+| 11 pm – 2 am | Fix the deck, write the video script |
+| 2 – 3 am | Click through Person B's screens, merge |
+| Dec 5 morning | Record the video, upload to YouTube |
+| Before Dec 5 noon | Submit the four links |
+
+### Merge
+- [ ] `a-household` → `main`; the live site shows no "Hectors".
+- [ ] When Person B's PR arrives: click through it yourself (English and বাংলা), then merge.
+
+### Deck (7 slides, PDF)
+- [ ] The deck makes no "cheaper" claim for buyers (checked Dec 4: none). Add the positioning line: "Fresh, traceable vegetables at about the market price, and the farmer gets Tk 40–45/kg instead of a Tk 30 trader offer (illustrative, tested in the pilot)."
+- [ ] Business model slide: add the "cost falls with scale" table below.
+- [ ] Roadmap: add "mixed basket: several vegetables in one order, so the fee per kg halves".
+- [ ] SDG slide: "UN SDG Target 2.3 (Indicator 2.3.2)" with 12.3 as the supporting target.
+- [ ] PDF to Google Drive, sharing "Anyone with the link can view".
+
+**What a buyer pays per kg**
+
+| Case | Calculation |
+|---|---|
+| Today: 2.5 kg order, 50 kg batch | Tk 45 + Tk 20 fee/kg = Tk 65 |
+| Mixed basket, 5 kg order | Tk 45 + Tk 10 fee/kg = Tk 55 |
+| 100 kg batch, empty return truck | Under Tk 50 (to be tested in the pilot) |
+
+### Video (3 minutes max, rulebook §3.3)
+
+| Time | Say and show |
+|---|---|
+| 0:00–0:30 | Team: The Kintsugi Crew. Product: Ekjot. Problem: the farmer gets about Tk 30 from a trader (use only claims the deck sources). |
+| 0:30–2:05 | Live demo: list a crop + AI fair price + forecast → book 2.5 kg → batch fills → ops dispatch (AI transport suggestion) → pickup QR → farmer paid. Flip the **বাংলা** switch once. |
+| 2:05–2:25 | Architecture: React frontend, backend from Dec 11; AI = price forecast, photo grading, transport optimizer. Say the AI numbers are demo values for now. |
+| 2:25–2:45 | SDG 2.3: farmer net Tk/kg is measured. 12.3: share of produce lost. |
+| 2:45–3:00 | Future: one upazila pilot → district → nationwide; mixed baskets; B2B. |
+
+- [ ] Before recording: open the live site in incognito and press Reset demo.
+- [ ] Upload to YouTube as Unlisted or Public.
+- [ ] Label any AI-made image or voice clearly (rulebook §7.2).
+
+**If a judge asks "Isn't this dearer than the market?"** "With small batches today it's about the same. The fee is per order, so mixed baskets and 100 kg batches cut the cost per kg in half, and the farmer still gets Tk 40–45 instead of Tk 30."
+
+### Final checklist before submitting (both of us)
+- [ ] The live site never says "Hectors"; it says The Kintsugi Crew everywhere.
+- [ ] No page shows a Dhaka or retail price, or claims buyers pay less.
+- [ ] No dashed Stub boxes; the demo banner is on every page; the বাংলা switch works on every page.
+- [ ] Every AI number carries a "demo values" label.
+- [ ] `npm run build` passes; `git grep -n "fetch("` finds nothing.
+- [ ] README lists every AI tool; LICENSE is MIT.
+- [ ] Deck PDF (7 pages max): "Anyone with the link can view".
+- [ ] Video: 3 minutes max, Unlisted or Public, team name at the start.
+- [ ] GitHub repo public: github.com/tamjidul04/ekjot
+- [ ] Live mockup: tamjidul04.github.io/ekjot
+- [ ] Registration form: project title and SDG 2.3 are right.

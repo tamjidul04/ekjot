@@ -9,7 +9,7 @@ Ekjot is a **static Round 1 frontend mockup** for the Aethermind 2026 competitio
 - Keep the `<DemoBanner>` visible. Any AI-generated image needs a visible "AI-generated illustration" caption.
 - Use made-up demo names only (Rakib, Salma, Jamal, Karim, Green Court Apartments). No real people's personal data.
 - The team name is **The Kintsugi Crew** (it matches the registration form). Never write "Hectors".
-- Keep the fee at Tk 50 per order (it matches the deck). Any extra AI feature on a page (fair price, carrier choice) is a hard-coded value with a gold "demo values" Badge.
+- Keep the fee at Tk 50 per order (it matches the deck). Any extra AI feature on a page (fair price, carrier choice) is a hard-coded value with a gold "demo values" Badge. Never show a Dhaka or retail market price, and never claim buyers pay less than the market.
 
 ## Architecture
 - Vite + React 19 (JSX), `react-router-dom` **HashRouter**, plain CSS, `qrcode.react`. Don't add other dependencies without asking the user.
