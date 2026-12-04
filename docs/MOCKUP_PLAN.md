@@ -15,8 +15,8 @@ The starter is done: routes, shared components, demo data and demo state all wor
 ## Setup (each person, once)
 
 ```bash
-git clone https://github.com/tamjidul04/ekjot-mockup.git
-cd ekjot-mockup
+git clone https://github.com/tamjidul04/ekjot.git
+cd ekjot
 npm install
 git checkout -b a-household      # Person A
 git checkout -b b-grower-ops     # Person B
@@ -72,7 +72,7 @@ If you need a change (a new action, a new field in the mock data), make a **smal
 
 1. Commit often on your branch, then push: `git push -u origin a-household`.
 2. Open a PR into `main`. The other person pulls the branch, clicks through and approves.
-3. Merge. GitHub Actions builds and deploys to **https://tamjidul04.github.io/ekjot-mockup/** in about a minute.
+3. Merge. GitHub Actions builds and deploys to **https://tamjidul04.github.io/ekjot/** in about a minute.
 4. **Stretch (whoever finishes first):** a "Guided demo" button on the landing page that walks the whole flow: list crop → book → batch full → dispatch → pickup → farmer paid. It's the best thing to record for the video.
 5. **Optional:** a Bangla/English toggle on the household screens.
 

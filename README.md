@@ -7,7 +7,7 @@ Team **Hectors** · Aethermind 2026 · Agriculture / Agritech track · UN SDG ta
 
 > **This is a static frontend mockup.** All names, prices, dates and AI forecasts are hard-coded demo values in `src/data/mock.js`. There is no backend, database, API, payment integration or AI model in this repository (Aethermind rulebook §3.2 and §5.3).
 
-**Live demo:** https://tamjidul04.github.io/ekjot-mockup/
+**Live demo:** https://tamjidul04.github.io/ekjot/
 
 ## The flow it demonstrates
 
