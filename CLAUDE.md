@@ -17,6 +17,7 @@ Ekjot is a **static Round 1 frontend mockup** for the Aethermind 2026 competitio
 - Components (`src/components/index.jsx`): `PhoneFrame, Button (to= → Link), Card (tone), Badge (tone), KgProgress, StatusTimeline, AiForecastCard, PriceBreakdown, Stub`.
 - Helpers: `src/lib/format.js` → `tk(), kg(), pct(), shortDate(), num(), daysBetween(), addDays()`. They switch to Bangla digits and units on their own.
 - **Language (বাংলা / English):** `src/state/LangContext.jsx` → `const { t, tf, lang } = useLang();`. Every on-screen string in a page is `t('English', 'বাংলা')` (natural, plain Bangla). Data names come through `tf(obj, 'field')`: `tf(batch, 'crop')`, `tf(grower, 'name')`, `tf(grower, 'village')`, `tf(point, 'name')`, `tf(point, 'spot')`, `tf(batch, 'harvestWindow')`, `tf(batch, 'pickupWindow')`, `tf(step, 'label')`, `tf(method, 'label')`, `tf(leader, 'collectionPoint')`. Numbers inside strings go through `num()`. Keep AI, QR, SDG and bKash/Nagad in Latin letters only where Bangla readers normally do.
+- **View (Phone / Desktop):** the top-bar switch (`src/state/ViewContext.jsx`) sets `<html data-view="phone|desktop">`. In Desktop view, on screens 720 px and wider, `<PhoneFrame>` opens into a 760 px page; add `wide` (`<PhoneFrame title=… wide>`) for list or two-column pages (up to 1080 px). Page CSS for it goes inside `@media (min-width: 720px) { html[data-view='desktop'] .gr-… { … } }`, for example a card grid. On a real phone the layout is always mobile. Example: `src/pages/household/household.css` (`.hh-list`, `.hh-cols`).
 - Styling: CSS variables in `src/styles/tokens.css` (`--green #123E35`, `--cream`, `--terra`, `--gold`, `--pale`; Georgia headings, Arial body). Page CSS goes in a file next to the page, e.g. `src/pages/household/household.css`, with classes prefixed by the folder (`hh-`, `gr-`, `ops-`).
 
 ## Ownership (avoid merge conflicts)
@@ -26,7 +27,7 @@ Ekjot is a **static Round 1 frontend mockup** for the Aethermind 2026 competitio
 
 ## Definition of done for each page
 1. The `<Stub … />` block is removed, and everything in its TODO list is implemented.
-2. Household and grower pages render inside `<PhoneFrame>` and look right at 400 px wide. Ops is a desktop layout that still works at 1024 px.
+2. Household and grower pages render inside `<PhoneFrame>` and look right at 400 px wide, and also in **Desktop** view (top-bar switch) at 1280 px with no sideways scroll. Ops is a desktop layout that still works at 1024 px.
 3. Actions really change the demo state (for example, booking moves `KgProgress`), and **Reset demo** restores the start state.
 4. `npm run build` passes with no errors, and the browser console has no warnings or errors.
 5. Switching to **বাংলা** in the top bar translates every string on the page (no English left except brand names), and nothing overflows.

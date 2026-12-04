@@ -12,7 +12,7 @@ export default function Batches() {
   const open = batches.filter((b) => b.status === 'open' || b.status === 'full');
 
   return (
-    <PhoneFrame title={t('Open batches', 'খোলা ব্যাচ')}>
+    <PhoneFrame title={t('Open batches', 'খোলা ব্যাচ')} wide>
       <div className="hh-head">
         <p>{t('Book a share before harvest.', 'ফসল তোলার আগেই নিজের ভাগ বুক করুন।')} {tf(getPickupPoint('pp1'), 'name')}</p>
         <Link to="/buy/orders" className="hh-link">{t(`My orders (${orders.length})`, `আমার অর্ডার (${num(orders.length)})`)} ›</Link>
@@ -20,6 +20,7 @@ export default function Batches() {
 
       {open.length === 0 && <p className="hh-empty">{t('No open batches right now.', 'এখন কোনো খোলা ব্যাচ নেই।')}</p>}
 
+      <div className="hh-list hh-list-batches">
       {open.map((b) => {
         const grower = getGrower(b.growerId);
         return (
@@ -43,6 +44,7 @@ export default function Batches() {
           </Card>
         );
       })}
+      </div>
     </PhoneFrame>
   );
 }

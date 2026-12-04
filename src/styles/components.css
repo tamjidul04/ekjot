@@ -20,9 +20,12 @@
 .role-switcher a.active { background: var(--green); color: var(--cream); }
 .role-switcher .brand { font-family: var(--font-head); font-weight: 700; font-size: 17px; margin-right: var(--s-3); }
 .role-switcher .reset { border-color: var(--line); color: var(--muted); }
-.role-switcher .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
-.role-switcher .lang-toggle button { padding: 4px 10px; border: 0; }
-.role-switcher .lang-toggle button[aria-pressed='true'] { background: var(--green); color: var(--cream); font-weight: 700; }
+.role-switcher .lang-toggle, .role-switcher .view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
+.role-switcher .lang-toggle button, .role-switcher .view-toggle button { padding: 4px 10px; border: 0; }
+.role-switcher .lang-toggle button[aria-pressed='true'],
+.role-switcher .view-toggle button[aria-pressed='true'] { background: var(--green); color: var(--cream); font-weight: 700; }
+/* On a real phone the page is always mobile, so the Phone / Desktop switch is hidden. */
+@media (max-width: 719px) { .role-switcher .view-toggle { display: none; } }
 
 /* PhoneFrame */
 .phone {
@@ -40,6 +43,17 @@
 @media (max-width: 480px) {
   .phone { border: 0; border-radius: 0; max-width: none; min-height: calc(100vh - 80px); box-shadow: none; }
   .app-main:has(.phone) { padding: 0; }
+}
+/* Desktop view (top-bar switch): the phone frame opens into a wide page. */
+@media (min-width: 720px) {
+  html[data-view='desktop'] .phone {
+    max-width: 1080px; min-height: 0; border: 1px solid var(--line); border-radius: var(--r-md);
+    overflow: clip; /* clip, not hidden, so position: sticky still works inside */
+  }
+  html[data-view='desktop'] .phone-bar { padding: 16px 28px; }
+  html[data-view='desktop'] .phone-bar h1 { font-size: 22px; }
+  html[data-view='desktop'] .phone-body { padding: 24px 28px 32px; overflow: visible; gap: var(--s-4); }
+  html[data-view='desktop'] .phone:not(.phone-wide) { max-width: 760px; }
 }
 
 /* Button */

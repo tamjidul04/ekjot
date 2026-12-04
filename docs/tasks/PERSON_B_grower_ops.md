@@ -78,7 +78,10 @@ Only edit src/pages/ops/. Run npm run build.
 Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done, in English and
 in বাংলা (switch in the top bar): every string uses t('English', 'বাংলা') and data uses tf(). Walk the flow
 /grow → list a crop → see the forecast → open the listing → /ops → dispatch and advance a batch, and fix anything
-broken or cramped (phone pages at 400 px wide, ops at 1024 px). Check that Reset demo restores everything.
+broken or cramped (phone pages at 400 px wide, ops at 1024 px). Then switch the top bar to Desktop and check the
+grower pages at 1280 px: add `wide` to <PhoneFrame> on /grow and give the listing cards a grid inside
+@media (min-width: 720px) { html[data-view='desktop'] … } in grower.css, like .hh-list in household.css.
+Check that Reset demo restores everything.
 Run npm run build and report what you changed.
 ```
 
@@ -100,7 +103,7 @@ and keep the change small.
 - [ ] No Stub boxes left on `/grow`, `/grow/new`, `/grow/listing/:id`, `/ops`.
 - [ ] B1 shows the AI fair price card (trader Tk 30 / Ekjot Tk 40–45, demo values; no Dhaka or retail price) and, after submit, the AI forecast card.
 - [ ] B4: Dispatch is disabled until a carrier quote is typed; the AI bus-parcel suggestion and the "paths to a positive batch" line are there.
-- [ ] Every AI number and scorecard tile says "demo values". Grower pages work at 400 px, ops at 1024 px.
+- [ ] Every AI number and scorecard tile says "demo values". Grower pages work at 400 px and in Desktop view at 1280 px, ops at 1024 px.
 - [ ] Switch to বাংলা: every grower and ops string is in Bangla (t() / tf()), and nothing overflows.
 - [ ] Reset demo restores everything. `npm run build` passes; `git grep -n "fetch("` finds nothing.
 

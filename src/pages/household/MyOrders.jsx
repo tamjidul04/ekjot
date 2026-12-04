@@ -23,7 +23,7 @@ export default function MyOrders() {
   const newestFirst = [...orders].reverse();
 
   return (
-    <PhoneFrame title={t('My orders', 'আমার অর্ডার')} back="/buy">
+    <PhoneFrame title={t('My orders', 'আমার অর্ডার')} back="/buy" wide>
       {orders.length === 0 && (
         <>
           <p className="hh-empty">{t('No bookings yet.', 'এখনো কোনো বুকিং নেই।')}</p>
@@ -31,6 +31,7 @@ export default function MyOrders() {
         </>
       )}
 
+      <div className="hh-list hh-list-orders">
       {newestFirst.map((o) => {
         const b = getBatch(o.batchId);
         if (!b) return null;
@@ -95,6 +96,7 @@ export default function MyOrders() {
           </Card>
         );
       })}
+      </div>
     </PhoneFrame>
   );
 }

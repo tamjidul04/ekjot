@@ -4,6 +4,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { useLang } from '../state/LangContext.jsx';
+import { useView } from '../state/ViewContext.jsx';
 import { kg as fmtKg, tk, shortDate, daysBetween, num, pct } from '../lib/format.js';
 
 /** Strip at the top of every page: this is a demo with no real data or payments. */
@@ -19,10 +20,11 @@ export function DemoBanner() {
   );
 }
 
-/** Top navigation between the three roles, the বাংলা / English switch, and Reset demo. */
+/** Top navigation between the three roles, the বাংলা / English and Phone / Desktop switches, and Reset demo. */
 export function RoleSwitcher() {
   const { resetDemo } = useDemo();
   const { t, lang, setLang } = useLang();
+  const { view, setView } = useView();
   return (
     <nav className="role-switcher" aria-label={t('Switch role', 'ভূমিকা বদলান')}>
       <Link to="/" className="brand">{t('Ekjot', 'একজোট')}</Link>
@@ -33,16 +35,23 @@ export function RoleSwitcher() {
         <button type="button" lang="bn" aria-pressed={lang === 'bn'} onClick={() => setLang('bn')}>বাংলা</button>
         <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
       </span>
+      <span className="view-toggle" role="group" aria-label={t('View', 'ভিউ')}>
+        <button type="button" aria-pressed={view === 'phone'} onClick={() => setView('phone')}>{t('Phone', 'ফোন')}</button>
+        <button type="button" aria-pressed={view === 'desktop'} onClick={() => setView('desktop')}>{t('Desktop', 'ডেস্কটপ')}</button>
+      </span>
       <button type="button" className="reset" onClick={resetDemo}>{t('Reset demo', 'ডেমো রিসেট')}</button>
     </nav>
   );
 }
 
-/** Phone-sized screen for household and grower pages. `back` is a route path. */
-export function PhoneFrame({ title, back, children }) {
+/**
+ * Phone-sized screen for household and grower pages. `back` is a route path.
+ * In Desktop view it opens into a page 720 px wide; pass `wide` for grid or two-column pages (up to 1080 px).
+ */
+export function PhoneFrame({ title, back, wide = false, children }) {
   const { t } = useLang();
   return (
-    <div className="phone">
+    <div className={`phone ${wide ? 'phone-wide' : ''}`.trim()}>
       <header className="phone-bar">
         {back && <Link to={back} aria-label={t('Back', 'পেছনে')}>‹</Link>}
         <h1>{title}</h1>

@@ -26,7 +26,9 @@ export default function BatchDetail() {
     setShare((s) => Math.min(PILOT.maxShareKg, Math.max(PILOT.minShareKg, s + dir * PILOT.stepKg)));
 
   return (
-    <PhoneFrame title={`${batch.emoji} ${tf(batch, 'crop')}`} back="/buy">
+    <PhoneFrame title={`${batch.emoji} ${tf(batch, 'crop')}`} back="/buy" wide>
+      <div className="hh-cols">
+      <div className="hh-col">
       <Card className="hh-grower">
         <div className="hh-avatar" aria-hidden="true">{growerName?.[0]}</div>
         <div>
@@ -45,6 +47,26 @@ export default function BatchDetail() {
 
       <AiForecastCard forecast={batch.forecast} farmerEstimate={batch.farmerHarvestEstimate} />
 
+      <Card tone="tint">
+        <p className="hh-section-title">{t('Pickup', 'পিকআপ')}</p>
+        <strong>{tf(point, 'name')}</strong>
+        <div className="hh-sub">{tf(point, 'spot')} · {tf(batch, 'pickupWindow')}</div>
+      </Card>
+
+      <Card>
+        <p className="hh-section-title">{t('If the batch…', 'ব্যাচ যদি…')}</p>
+        <ul className="hh-rules">
+          <li>{t(<><strong>stays below 50 kg:</strong> you choose the next batch or a full refund.</>,
+                 <><strong>৫০ কেজির নিচে থাকে:</strong> আপনি পরের ব্যাচ বা পুরো টাকা ফেরত বেছে নেবেন।</>)}</li>
+          <li>{t(<><strong>reaches 50 kg:</strong> a carrier is confirmed, then it is dispatched.</>,
+                 <><strong>৫০ কেজিতে পৌঁছায়:</strong> পরিবহন নিশ্চিত করে পাঠানো হয়।</>)}</li>
+          <li>{t(<><strong>harvest falls short:</strong> your weight is revised and the difference refunded.</>,
+                 <><strong>ফসল কম হয়:</strong> আপনার ওজন সংশোধন করে বাকি টাকা ফেরত দেওয়া হয়।</>)}</li>
+        </ul>
+      </Card>
+      </div>
+
+      <div className="hh-col hh-side">
       <Card>
         <p className="hh-section-title">{t('Your share', 'আপনার ভাগ')}</p>
         <div className="hh-stepper">
@@ -64,29 +86,13 @@ export default function BatchDetail() {
         </p>
       </Card>
 
-      <Card tone="tint">
-        <p className="hh-section-title">{t('Pickup', 'পিকআপ')}</p>
-        <strong>{tf(point, 'name')}</strong>
-        <div className="hh-sub">{tf(point, 'spot')} · {tf(batch, 'pickupWindow')}</div>
-      </Card>
-
-      <Card>
-        <p className="hh-section-title">{t('If the batch…', 'ব্যাচ যদি…')}</p>
-        <ul className="hh-rules">
-          <li>{t(<><strong>stays below 50 kg:</strong> you choose the next batch or a full refund.</>,
-                 <><strong>৫০ কেজির নিচে থাকে:</strong> আপনি পরের ব্যাচ বা পুরো টাকা ফেরত বেছে নেবেন।</>)}</li>
-          <li>{t(<><strong>reaches 50 kg:</strong> a carrier is confirmed, then it is dispatched.</>,
-                 <><strong>৫০ কেজিতে পৌঁছায়:</strong> পরিবহন নিশ্চিত করে পাঠানো হয়।</>)}</li>
-          <li>{t(<><strong>harvest falls short:</strong> your weight is revised and the difference refunded.</>,
-                 <><strong>ফসল কম হয়:</strong> আপনার ওজন সংশোধন করে বাকি টাকা ফেরত দেওয়া হয়।</>)}</li>
-        </ul>
-      </Card>
-
       {isOpen ? (
         <Button to={`/buy/checkout/${batch.id}?kg=${share}`} block>{t(`Reserve ${fmtKg(share)}`, `${fmtKg(share)} রিজার্ভ করুন`)}</Button>
       ) : (
         <Button block disabled>{t('Booking closed for this batch', 'এই ব্যাচের বুকিং বন্ধ')}</Button>
       )}
+      </div>
+      </div>
     </PhoneFrame>
   );
 }
