@@ -30,6 +30,7 @@
 }
 .hh-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .hh-stepper output { font-family: var(--font-head); font-size: 28px; font-weight: 700; color: var(--green); }
+.hh-fee-note { font-size: 12.5px; color: var(--muted); margin: var(--s-2) 0 0; }
 .hh-rules { margin: 0; padding-left: 18px; font-size: 13px; }
 .hh-rules li { margin-bottom: 4px; }
 .hh-rules strong { color: var(--green); }

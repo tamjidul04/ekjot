@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PhoneFrame, AiForecastCard, Button, Card, Badge, KgProgress, PriceBreakdown } from '../../components';
 import { useDemo } from '../../state/DemoContext.jsx';
-import { kg as fmtKg } from '../../lib/format.js';
+import { kg as fmtKg, tk } from '../../lib/format.js';
 import './household.css';
 
 export default function BatchDetail() {
@@ -47,6 +47,10 @@ export default function BatchDetail() {
         </div>
         <hr className="divider" />
         <PriceBreakdown pricePerKg={batch.priceTkPerKg} kg={share} feeTk={PILOT.feeTk} />
+        <p className="hh-fee-note">
+          <strong>What the {tk(PILOT.feeTk)} fee covers:</strong> one shared trip from the farm to your building,
+          grading and QR labels, and the pickup point. The full produce price goes to {grower?.name}.
+        </p>
       </Card>
 
       <Card tone="tint">
