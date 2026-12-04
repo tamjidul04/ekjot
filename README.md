@@ -49,7 +49,8 @@ The full build plan and screen specs are in [docs/MOCKUP_PLAN.md](docs/MOCKUP_PL
 
 - **Claude Code (Anthropic)** generated the starter scaffold: project setup, shared components, demo data, demo state and the page stubs. It also helped prepare the pitch deck.
 - Libraries: [React](https://react.dev), [React Router](https://reactrouter.com), [qrcode.react](https://github.com/zpao/qrcode.react), built with [Vite](https://vite.dev).
-- *Add any other AI tools you use while building the screens here.*
+- **Claude (Opus) in Claude Code** implements the screens from the prompts in [`docs/tasks/`](docs/tasks/), following the rules in [`CLAUDE.md`](CLAUDE.md). The team reviews and tests every screen.
+- *Add any other AI tools you use here.*
 
 ## License
 

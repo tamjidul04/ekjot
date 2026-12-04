@@ -1,0 +1,76 @@
+# Person B: grower leader + Ekjot team (prompts for Claude / Opus)
+
+**Setup:** `git checkout -b b-grower-ops` → `npm install` → `npm run dev`. Open Claude Code in the repo folder; it reads `CLAUDE.md` automatically.
+Paste **one prompt at a time**. After each one, check the screen in the browser, then commit.
+
+---
+
+### B1: List a crop + AI forecast (`/grow/new`), the most important screen
+```
+Build src/pages/grower/NewListing.jsx (route /grow/new) following CLAUDE.md and the TODO list in its <Stub>.
+A form inside <PhoneFrame>: farmer (a select of growers, plus a "+ Add farmer" option that reveals name + phone
+type [feature phone / no phone] and calls addGrower), crop, kg available, price per kg (Tk), and the farmer's own
+harvest estimate (date input). Validate that the required fields are filled. On submit, call addListing({...}),
+which returns the new batch id, and switch to a result view: "Listing created for <farmer>", then
+<AiForecastCard forecast farmerEstimate> comparing the AI date with the farmer's date and showing the chance of
+filling 50 kg, then a line "The farmer confirms the final harvest date", then buttons "View listing"
+(/grow/listing/:id) and "Back to listings". Put styles in src/pages/grower/grower.css (prefix gr-).
+Remove the <Stub>. Only edit src/pages/grower/. Run npm run build.
+```
+
+### B2: Leader home (`/grow`)
+```
+Build src/pages/grower/LeaderHome.jsx following CLAUDE.md and its <Stub> TODOs.
+Header card: leader name, role and collectionPoint. A "+ List a crop" primary button to /grow/new.
+Listing cards for all batches: emoji + crop, farmer name, a phone badge ("Feature phone · listed by leader"
+or "No phone · listed by leader" when listedBy === 'leader'), a status Badge, <KgProgress>, and the AI
+harvest date. Each card links to /grow/listing/:id. Add a short summary row at the top: listings open,
+kg booked in total. Remove the <Stub>. Only edit src/pages/grower/. Run npm run build.
+```
+
+### B3: Listing status + QR label (`/grow/listing/:id`)
+```
+Build src/pages/grower/ListingStatus.jsx following CLAUDE.md and its <Stub> TODOs.
+Show: <KgProgress> plus "about N households" (bookedKg / PILOT.defaultShareKg, rounded); <AiForecastCard>;
+a harvest-day checklist (Weigh, Grade, Print QR label) as checkboxes in local state; a QR LABEL PREVIEW
+styled like a printed sticker (white card, dashed border): QRCodeSVG of the batch id, grower name, crop,
+harvest date (shortDate), buying group (pickup point name), kg; a settlement box: "Rakib is paid after
+households confirm pickup", which switches to an ok Badge "Paid" when batch.settled; and <StatusTimeline>.
+Remove the <Stub>. Only edit src/pages/grower/. Run npm run build.
+```
+
+### B4: Ekjot team dashboard (`/ops`)
+```
+Build src/pages/ops/OpsDashboard.jsx (desktop layout, no PhoneFrame) following CLAUDE.md and its <Stub> TODOs.
+Section 1, Batches table: crop + emoji, grower, KgProgress (compact), AI fill chance, status Badge,
+pickup window, and actions:
+- status 'open' and fill chance < 50 → "Offer next batch / refund" (offerNextBatch) → shows "Households notified".
+- status 'full' or 'labelled' → a carrier quote input (setCarrierQuote, Tk) + a "Dispatch" button (dispatchBatch),
+  disabled until a quote is entered.
+- any other status before 'ready' → "Advance status" (advanceBatch).
+Section 2, Pilot scorecard (a "demo values" gold Badge on the section): 4 tiles from pilotMetrics, each with
+target vs current and a pass/fail Badge: Repeat purchase ≥ 50%; kg fulfilled ≥ 90% (tag SDG 12.3, also show kg
+lost %); farmer net Tk/kg vs local (tag SDG 2.3); contribution on the last 2 trips both positive.
+Section 3, Batch economics: 20 orders × Tk 50 = Tk 1,000 against direct costs of Tk 800 / 1,000 / 1,200, giving
++200 / 0 / −200 ("illustrative"). Styles in src/pages/ops/ops.css (prefix ops-). Remove the <Stub>.
+Only edit src/pages/ops/. Run npm run build.
+```
+
+### B5: Polish and check
+```
+Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done. Walk the flow
+/grow → list a crop → see the forecast → open the listing → /ops → dispatch and advance a batch, and fix anything
+broken or cramped (phone pages at 400 px wide, ops at 1024 px). Check that Reset demo restores everything.
+Run npm run build and report what you changed.
+```
+
+---
+
+### Stretch (whoever finishes first, after both PRs are merged): Guided demo
+```
+Add a "Guided demo" to the landing page: a "Start guided demo" button that opens a small fixed step panel
+(Step 1/6 … with Next/Back) which navigates through: /grow/new (list a crop) → /buy/batch/b1 (book 2.5 kg)
+→ /buy/orders → /ops (dispatch) → /buy/pickup/o1 (confirm) → /grow/listing/b3 (farmer paid), with one sentence
+per step. This touches shared files (Landing.jsx, App.jsx), so do it on a new branch from the updated main
+and keep the change small.
+```

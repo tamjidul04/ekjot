@@ -4,6 +4,8 @@ The starter is done: routes, shared components, demo data and demo state all wor
 
 **Deadline:** submit the live URL and repo URL with the deck and video by **Dec 5, 2026**.
 
+**Using Claude / Opus to build:** the project rules for AI agents are in [`CLAUDE.md`](../CLAUDE.md), which Claude Code loads automatically. Ready-to-paste prompts, one per screen, are in [`docs/tasks/PERSON_A_household.md`](tasks/PERSON_A_household.md) and [`docs/tasks/PERSON_B_grower_ops.md`](tasks/PERSON_B_grower_ops.md). Check each screen yourself before committing, and list the tool in the README.
+
 ## Rules (from the Aethermind rulebook)
 
 - **Static only.** No `fetch`, no API, no backend, no database, no AI/ML code until Dec 11 12:00. All data comes from `src/data/mock.js` through `useDemo()`.
