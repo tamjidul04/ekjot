@@ -1,0 +1,29 @@
+/* Design tokens: same palette and fonts as the Ekjot pitch deck. */
+:root {
+  --green: #123e35;        /* primary, dark surfaces, headings */
+  --green-2: #1d5446;      /* hover on dark */
+  --cream: #f7f3e8;        /* page background */
+  --paper: #fffdf7;        /* cards */
+  --pale: #dee7c9;         /* highlight panels, Ekjot rows */
+  --terra: #a8442f;        /* eyebrows, warnings, negative numbers */
+  --gold: #d4a23f;         /* accents on dark, tags */
+  --ink: #123e35;          /* body text */
+  --muted: #4b6256;        /* secondary text */
+  --line: #c9cdb8;         /* hairlines, borders */
+  --ok: #2f7a4f;           /* success */
+
+  --font-head: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --shadow: 0 1px 2px rgba(18, 62, 53, 0.08), 0 4px 16px rgba(18, 62, 53, 0.08);
+}

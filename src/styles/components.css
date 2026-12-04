@@ -1,0 +1,116 @@
+/* Styles for the shared components in src/components. Page-specific styles go
+   in a CSS file next to the page (e.g. src/pages/household/household.css). */
+
+/* DemoBanner */
+.demo-banner {
+  background: var(--green); color: var(--cream);
+  font-size: 12.5px; text-align: center; padding: 6px var(--s-3);
+}
+.demo-banner strong { color: var(--gold); }
+
+/* RoleSwitcher */
+.role-switcher {
+  display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center;
+  padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); background: var(--paper);
+}
+.role-switcher a, .role-switcher button {
+  font-size: 13px; text-decoration: none; padding: 6px 12px; border-radius: 999px;
+  color: var(--green); border: 1px solid transparent; background: none; cursor: pointer; font-family: inherit;
+}
+.role-switcher a.active { background: var(--green); color: var(--cream); }
+.role-switcher .brand { font-family: var(--font-head); font-weight: 700; font-size: 17px; margin-right: var(--s-3); }
+.role-switcher .reset { border-color: var(--line); color: var(--muted); }
+
+/* PhoneFrame */
+.phone {
+  width: 100%; max-width: 400px; margin: 0 auto; min-height: 720px;
+  background: var(--cream); border-radius: 32px; border: 10px solid var(--green);
+  box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+}
+.phone-bar {
+  background: var(--green); color: var(--cream); padding: 14px var(--s-4);
+  display: flex; align-items: center; gap: var(--s-3); min-height: 56px;
+}
+.phone-bar h1 { color: var(--cream); font-size: 18px; margin: 0; }
+.phone-bar a { color: var(--gold); text-decoration: none; font-size: 22px; line-height: 1; }
+.phone-body { flex: 1; padding: var(--s-4); overflow-y: auto; display: flex; flex-direction: column; gap: var(--s-3); }
+@media (max-width: 480px) {
+  .phone { border: 0; border-radius: 0; max-width: none; min-height: calc(100vh - 80px); box-shadow: none; }
+  .app-main:has(.phone) { padding: 0; }
+}
+
+/* Button */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+  border-radius: var(--r-md); padding: 12px 18px; border: 1.5px solid var(--green);
+}
+.btn-primary { background: var(--green); color: var(--cream); }
+.btn-primary:hover { background: var(--green-2); }
+.btn-secondary { background: transparent; color: var(--green); }
+.btn-secondary:hover { background: var(--pale); }
+.btn-danger { background: transparent; color: var(--terra); border-color: var(--terra); }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Card */
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); }
+.card-tint { background: var(--pale); border-color: transparent; }
+.card-dark { background: var(--green); color: var(--cream); border-color: transparent; }
+.card-dark h2, .card-dark h3 { color: var(--cream); }
+a.card { display: block; text-decoration: none; color: inherit; }
+a.card:hover { box-shadow: var(--shadow); }
+
+/* Badge */
+.badge {
+  display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: var(--pale); color: var(--green); white-space: nowrap;
+}
+.badge-gold { background: #f3e4bf; color: #6b4d0f; }
+.badge-terra { background: #f2d9d2; color: var(--terra); }
+.badge-ok { background: #d5ead9; color: var(--ok); }
+.badge-dark { background: var(--green); color: var(--cream); }
+
+/* KgProgress */
+.kg-progress .track { height: 10px; background: #e6e8da; border-radius: 999px; overflow: hidden; }
+.kg-progress .fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.4s ease; }
+.kg-progress .fill.full { background: var(--ok); }
+.kg-progress .meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.kg-progress .meta strong { color: var(--ink); }
+
+/* StatusTimeline */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: flex; gap: var(--s-3); align-items: flex-start; padding-bottom: var(--s-3); position: relative; }
+.timeline li::before {
+  content: ''; position: absolute; left: 7px; top: 18px; bottom: 0; width: 2px; background: var(--line);
+}
+.timeline li:last-child::before { display: none; }
+.timeline .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); flex: none; margin-top: 2px; }
+.timeline li.done .dot { background: var(--green); border-color: var(--green); }
+.timeline li.done::before { background: var(--green); }
+.timeline li.current .dot { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 0 4px #f3e4bf; }
+.timeline .label { font-size: 14px; }
+.timeline li.pending .label { color: var(--muted); }
+.timeline li.current .label { font-weight: 700; }
+
+/* AiForecastCard */
+.ai-card { border: 1.5px dashed var(--gold); background: #fbf5e6; border-radius: var(--r-md); padding: var(--s-3) var(--s-4); }
+.ai-card .ai-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s-2); }
+.ai-card .ai-title { font-weight: 700; font-size: 13px; color: #6b4d0f; letter-spacing: 0.03em; text-transform: uppercase; }
+.ai-card dl { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--s-3); margin: 0; font-size: 14px; }
+.ai-card dt { color: var(--muted); }
+.ai-card dd { margin: 0; font-weight: 700; text-align: right; }
+.ai-card .ai-note { font-size: 12px; color: var(--muted); margin: var(--s-2) 0 0; }
+
+/* PriceBreakdown */
+.price { width: 100%; border-collapse: collapse; font-size: 14px; }
+.price td { padding: 5px 0; }
+.price td:last-child { text-align: right; }
+.price tr.total td { border-top: 1px solid var(--line); font-weight: 700; padding-top: 8px; }
+.price .hint { font-size: 12px; color: var(--muted); }
+
+/* Stub (scaffold placeholder, delete when your page is done) */
+.stub { border: 2px dashed var(--line); border-radius: var(--r-md); padding: var(--s-4); background: var(--paper); }
+.stub ul { margin: var(--s-2) 0 0; padding-left: 20px; font-size: 13.5px; }
+.stub li { margin-bottom: 4px; }
+.stub code { background: #eef0e4; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
