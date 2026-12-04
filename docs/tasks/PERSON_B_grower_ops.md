@@ -49,7 +49,7 @@ Build src/pages/grower/ListingStatus.jsx following CLAUDE.md and its <Stub> TODO
 Show: <KgProgress> plus "about N households" (bookedKg / PILOT.defaultShareKg, rounded); <AiForecastCard>;
 a harvest-day checklist (Weigh, Grade, Print QR label) as checkboxes in local state; a QR LABEL PREVIEW
 styled like a printed sticker (white card, dashed border): QRCodeSVG of the batch id, grower name, crop,
-harvest date (shortDate), buying group (pickup point name), kg; a settlement box: "Rakib is paid after
+harvest date (shortDate), buying group (pickup point name), kg; a settlement box: "<grower> is paid after
 households confirm pickup", which switches to an ok Badge "Paid" when batch.settled; and <StatusTimeline>.
 Remove the <Stub>. Only edit src/pages/grower/. Run npm run build.
 ```
