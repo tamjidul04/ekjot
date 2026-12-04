@@ -3,6 +3,15 @@
 **Setup:** `git checkout -b b-grower-ops` → `npm install` → `npm run dev`. Open Claude Code in the repo folder; it reads `CLAUDE.md` automatically.
 Paste **one prompt at a time**. After each one, check the screen in the browser, then commit.
 
+**Start from the updated `main`** (after `review-fixes` is merged): `git checkout main && git pull`, then create your branch.
+
+## Review fixes (Dec 4): already decided, build with these
+
+- **Team name is The Kintsugi Crew** everywhere (it matches the registration form). Done in the README, LICENSE, landing page and deck. Never write "Hectors".
+- **The fee stays Tk 50 per order**, matching deck slide 5. Batch detail explains what it covers (A2). Don't add a market-price comparison: it would show Ekjot about Tk 13 dearer on 2.5 kg.
+- **More visible AI** on Person B's screens: an AI fair price card (B1), an AI carrier suggestion next to Dispatch, and a "paths to a positive batch" line under the economics (B4). All hard-coded and labelled "demo values".
+- **Bangla labels are optional.** Skip them if time is short and mention them in the video.
+
 ---
 
 **Priority if time is short:** B1 → B2 → B4 → B3, then B5.
@@ -81,3 +90,13 @@ Add a "Guided demo" to the landing page: a "Start guided demo" button that opens
 per step. This touches shared files (Landing.jsx, App.jsx), so do it on a new branch from the updated main
 and keep the change small.
 ```
+
+---
+
+## Done checklist (Person B)
+
+- [ ] No Stub boxes left on `/grow`, `/grow/new`, `/grow/listing/:id`, `/ops`.
+- [ ] B1 shows the AI fair price card (trader Tk 30 / Ekjot Tk 40–45 / Dhaka Tk 60, demo values) and, after submit, the AI forecast card.
+- [ ] B4: Dispatch is disabled until a carrier quote is typed; the AI bus-parcel suggestion and the "paths to a positive batch" line are there.
+- [ ] Every AI number and scorecard tile says "demo values". Grower pages work at 400 px, ops at 1024 px.
+- [ ] Reset demo restores everything. `npm run build` passes; `git grep -n "fetch("` finds nothing.
