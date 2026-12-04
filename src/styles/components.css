@@ -20,6 +20,9 @@
 .role-switcher a.active { background: var(--green); color: var(--cream); }
 .role-switcher .brand { font-family: var(--font-head); font-weight: 700; font-size: 17px; margin-right: var(--s-3); }
 .role-switcher .reset { border-color: var(--line); color: var(--muted); }
+.role-switcher .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; }
+.role-switcher .lang-toggle button { padding: 4px 10px; border: 0; }
+.role-switcher .lang-toggle button[aria-pressed='true'] { background: var(--green); color: var(--cream); font-weight: 700; }
 
 /* PhoneFrame */
 .phone {

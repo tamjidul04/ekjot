@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import * as mock from '../data/mock.js';
 import { addDays } from '../lib/format.js';
 
-const STORAGE_KEY = 'ekjot-demo-v1';
+const STORAGE_KEY = 'ekjot-demo-v2'; // v2 adds the Bangla fields
 const DemoContext = createContext(null);
 
 const initialState = () => ({
@@ -90,8 +90,9 @@ export function DemoProvider({ children }) {
               id, crop, emoji: '🧺', growerId, pickupPointId: 'pp1',
               priceTkPerKg: Number(priceTkPerKg) || 40, listedKg: Number(listedKg) || 50,
               bookedKg: 0, thresholdKg: mock.PILOT.thresholdKg, status: 'open',
-              farmerHarvestEstimate, harvestWindow: 'To be confirmed', pickupWindow: 'To be scheduled',
-              forecast: { harvestDate: addDays(farmerHarvestEstimate, f.dayOffset), fillChancePct: f.fillChancePct, confidence: f.confidence },
+              farmerHarvestEstimate, harvestWindow: 'To be confirmed', harvestWindowBn: 'নিশ্চিত হয়নি',
+              pickupWindow: 'To be scheduled', pickupWindowBn: 'সময় ঠিক হবে',
+              forecast: { harvestDate: addDays(farmerHarvestEstimate, f.dayOffset), fillChancePct: f.fillChancePct, confidence: f.confidence, confidenceBn: f.confidenceBn },
               settled: false,
             },
           ],
@@ -101,7 +102,7 @@ export function DemoProvider({ children }) {
       /** Leader adds a farmer who has a feature phone or no phone. Returns the grower id. */
       addGrower: ({ name, phone }) => {
         const id = `g${Date.now().toString(36)}`;
-        setState((s) => ({ ...s, growers: [...s.growers, { id, name, village: 'Bogura cluster (demo)', phone, listedBy: 'leader' }] }));
+        setState((s) => ({ ...s, growers: [...s.growers, { id, name, village: 'Bogura cluster (demo)', villageBn: 'বগুড়া ক্লাস্টার (ডেমো)', phone, listedBy: 'leader' }] }));
         return id;
       },
 

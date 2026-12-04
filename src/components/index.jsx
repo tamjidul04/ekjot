@@ -3,37 +3,48 @@
 // Shared file: don't edit it on your page branch; ask for a small separate PR.
 import { Link, NavLink } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
-import { kg as fmtKg, tk, shortDate, daysBetween } from '../lib/format.js';
+import { useLang } from '../state/LangContext.jsx';
+import { kg as fmtKg, tk, shortDate, daysBetween, num, pct } from '../lib/format.js';
 
 /** Strip at the top of every page: this is a demo with no real data or payments. */
 export function DemoBanner() {
+  const { t } = useLang();
   return (
     <div className="demo-banner" role="note">
-      <strong>Demo mockup</strong>: sample data only. No real payments, accounts or AI model.
+      {t(
+        <><strong>Demo mockup</strong>: sample data only. No real payments, accounts or AI model.</>,
+        <><strong>ডেমো মকআপ</strong>: শুধু নমুনা তথ্য। আসল পেমেন্ট, অ্যাকাউন্ট বা AI মডেল নেই।</>,
+      )}
     </div>
   );
 }
 
-/** Top navigation between the three roles, plus Reset demo. */
+/** Top navigation between the three roles, the বাংলা / English switch, and Reset demo. */
 export function RoleSwitcher() {
   const { resetDemo } = useDemo();
+  const { t, lang, setLang } = useLang();
   return (
-    <nav className="role-switcher" aria-label="Switch role">
-      <Link to="/" className="brand">Ekjot</Link>
-      <NavLink to="/buy">Household</NavLink>
-      <NavLink to="/grow">Grower leader</NavLink>
-      <NavLink to="/ops">Ekjot team</NavLink>
-      <button type="button" className="reset" onClick={resetDemo}>Reset demo</button>
+    <nav className="role-switcher" aria-label={t('Switch role', 'ভূমিকা বদলান')}>
+      <Link to="/" className="brand">{t('Ekjot', 'একজোট')}</Link>
+      <NavLink to="/buy">{t('Household', 'ক্রেতা')}</NavLink>
+      <NavLink to="/grow">{t('Grower leader', 'গ্রোয়ার লিডার')}</NavLink>
+      <NavLink to="/ops">{t('Ekjot team', 'একজোট টিম')}</NavLink>
+      <span className="lang-toggle" role="group" aria-label="Language / ভাষা">
+        <button type="button" lang="bn" aria-pressed={lang === 'bn'} onClick={() => setLang('bn')}>বাংলা</button>
+        <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+      </span>
+      <button type="button" className="reset" onClick={resetDemo}>{t('Reset demo', 'ডেমো রিসেট')}</button>
     </nav>
   );
 }
 
 /** Phone-sized screen for household and grower pages. `back` is a route path. */
 export function PhoneFrame({ title, back, children }) {
+  const { t } = useLang();
   return (
     <div className="phone">
       <header className="phone-bar">
-        {back && <Link to={back} aria-label="Back">‹</Link>}
+        {back && <Link to={back} aria-label={t('Back', 'পেছনে')}>‹</Link>}
         <h1>{title}</h1>
       </header>
       <div className="phone-body">{children}</div>
@@ -62,6 +73,7 @@ export function Badge({ tone = 'default', children }) {
 
 /** Progress toward the 50 kg dispatch threshold. */
 export function KgProgress({ booked, threshold = 50 }) {
+  const { t } = useLang();
   const ratio = Math.min(booked / threshold, 1);
   const full = booked >= threshold;
   return (
@@ -70,8 +82,11 @@ export function KgProgress({ booked, threshold = 50 }) {
         <div className={`fill ${full ? 'full' : ''}`} style={{ width: `${ratio * 100}%` }} />
       </div>
       <div className="meta">
-        <span><strong>{fmtKg(booked)}</strong> of {fmtKg(threshold)} booked</span>
-        <span>{full ? 'Batch full' : `${fmtKg(threshold - booked)} to go`}</span>
+        <span>{t(
+          <><strong>{fmtKg(booked)}</strong> of {fmtKg(threshold)} booked</>,
+          <>{fmtKg(threshold)}-এর মধ্যে <strong>{fmtKg(booked)}</strong> বুক হয়েছে</>,
+        )}</span>
+        <span>{full ? t('Batch full', 'ব্যাচ পূর্ণ') : t(`${fmtKg(threshold - booked)} to go`, `আরও ${fmtKg(threshold - booked)} বাকি`)}</span>
       </div>
     </div>
   );
@@ -80,6 +95,7 @@ export function KgProgress({ booked, threshold = 50 }) {
 /** Vertical timeline of BATCH_STEPS, highlighting the current status. */
 export function StatusTimeline({ status }) {
   const { BATCH_STEPS } = useDemo();
+  const { tf } = useLang();
   const current = BATCH_STEPS.findIndex((s) => s.key === status);
   return (
     <ol className="timeline">
@@ -88,7 +104,7 @@ export function StatusTimeline({ status }) {
         return (
           <li key={step.key} className={state}>
             <span className="dot" aria-hidden="true" />
-            <span className="label">{step.label}</span>
+            <span className="label">{tf(step, 'label')}</span>
           </li>
         );
       })}
@@ -98,26 +114,31 @@ export function StatusTimeline({ status }) {
 
 /** The AI forecast panel. Always labelled as demo values in the mockup. */
 export function AiForecastCard({ forecast, farmerEstimate, thresholdKg = 50 }) {
+  const { t, tf } = useLang();
   if (!forecast) return null;
   const diff = farmerEstimate ? daysBetween(farmerEstimate, forecast.harvestDate) : 0;
+  const days = Math.abs(diff);
   return (
-    <section className="ai-card" aria-label="AI forecast, demo values">
+    <section className="ai-card" aria-label={t('AI forecast, demo values', 'AI পূর্বাভাস, ডেমো মান')}>
       <div className="ai-head">
-        <span className="ai-title">AI forecast</span>
-        <Badge tone="gold">demo values</Badge>
+        <span className="ai-title">{t('AI forecast', 'AI পূর্বাভাস')}</span>
+        <Badge tone="gold">{t('demo values', 'ডেমো মান')}</Badge>
       </div>
       <dl>
-        <dt>Harvest date (AI)</dt>
+        <dt>{t('Harvest date (AI)', 'ফসল তোলার তারিখ (AI)')}</dt>
         <dd>{shortDate(forecast.harvestDate)}</dd>
-        {farmerEstimate && (<><dt>Farmer’s own estimate</dt><dd>{shortDate(farmerEstimate)}</dd></>)}
-        <dt>Chance of filling {thresholdKg}&nbsp;kg in time</dt>
-        <dd>{forecast.fillChancePct}%</dd>
-        <dt>Confidence</dt>
-        <dd>{forecast.confidence}</dd>
+        {farmerEstimate && (<><dt>{t('Farmer’s own estimate', 'কৃষকের নিজের অনুমান')}</dt><dd>{shortDate(farmerEstimate)}</dd></>)}
+        <dt>{t(`Chance of filling ${thresholdKg}\u00a0kg in time`, `সময়মতো ${fmtKg(thresholdKg)} পূর্ণ হওয়ার সম্ভাবনা`)}</dt>
+        <dd>{pct(forecast.fillChancePct)}</dd>
+        <dt>{t('Confidence', 'নির্ভরযোগ্যতা')}</dt>
+        <dd>{tf(forecast, 'confidence')}</dd>
       </dl>
       {farmerEstimate && diff !== 0 && (
         <p className="ai-note">
-          The AI estimate is {Math.abs(diff)} day{Math.abs(diff) > 1 ? 's' : ''} {diff < 0 ? 'earlier' : 'later'} than the farmer’s. The farmer confirms the final date.
+          {t(
+            `The AI estimate is ${days} day${days > 1 ? 's' : ''} ${diff < 0 ? 'earlier' : 'later'} than the farmer’s. The farmer confirms the final date.`,
+            `AI-এর অনুমান কৃষকের অনুমানের চেয়ে ${num(days)} দিন ${diff < 0 ? 'আগে' : 'পরে'}। চূড়ান্ত তারিখ কৃষক নিশ্চিত করবেন।`,
+          )}
         </p>
       )}
     </section>
@@ -126,13 +147,23 @@ export function AiForecastCard({ forecast, farmerEstimate, thresholdKg = 50 }) {
 
 /** What the household pays: produce + Tk 50 fee. */
 export function PriceBreakdown({ pricePerKg, kg, feeTk = 50 }) {
+  const { t } = useLang();
   const produce = pricePerKg * kg;
   return (
     <table className="price">
       <tbody>
-        <tr><td>Produce ({fmtKg(kg)} × {tk(pricePerKg)}/kg)<div className="hint">Paid to the farmer</div></td><td>{tk(produce)}</td></tr>
-        <tr><td>Ekjot service fee<div className="hint">Per fulfilled order</div></td><td>{tk(feeTk)}</td></tr>
-        <tr className="total"><td>Total</td><td>{tk(produce + feeTk)}</td></tr>
+        <tr>
+          <td>
+            {t(`Produce (${fmtKg(kg)} × ${tk(pricePerKg)}/kg)`, `ফসলের দাম (${fmtKg(kg)} × ${tk(pricePerKg)}/কেজি)`)}
+            <div className="hint">{t('Paid to the farmer', 'পুরোটা কৃষক পান')}</div>
+          </td>
+          <td>{tk(produce)}</td>
+        </tr>
+        <tr>
+          <td>{t('Ekjot service fee', 'একজোট সার্ভিস ফি')}<div className="hint">{t('Per fulfilled order', 'প্রতি সম্পন্ন অর্ডারে')}</div></td>
+          <td>{tk(feeTk)}</td>
+        </tr>
+        <tr className="total"><td>{t('Total', 'মোট')}</td><td>{tk(produce + feeTk)}</td></tr>
       </tbody>
     </table>
   );

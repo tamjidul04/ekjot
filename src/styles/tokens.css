@@ -27,3 +27,9 @@
 
   --shadow: 0 1px 2px rgba(18, 62, 53, 0.08), 0 4px 16px rgba(18, 62, 53, 0.08);
 }
+
+/* Bangla mode: system Bangla fonts (no web-font download, so the site stays fully static). */
+html[lang='bn'] {
+  --font-head: 'Noto Serif Bengali', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', Georgia, serif;
+  --font-body: 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', Arial, sans-serif;
+}

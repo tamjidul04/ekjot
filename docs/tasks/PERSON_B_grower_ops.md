@@ -3,14 +3,28 @@
 **Setup:** `git checkout -b b-grower-ops` → `npm install` → `npm run dev`. Open Claude Code in the repo folder; it reads `CLAUDE.md` automatically.
 Paste **one prompt at a time**. After each one, check the screen in the browser, then commit.
 
+**Start from the updated `main`** (after `review-fixes` is merged): `git checkout main && git pull`, then create your branch.
+
+## Review fixes (Dec 4): already decided, build with these
+
+- **Team name is The Kintsugi Crew** everywhere (it matches the registration form). Done in the README, LICENSE, landing page and deck. Never write "Hectors".
+- **The fee stays Tk 50 per order**, matching deck slide 5. Batch detail explains what it covers (A2). Don't add a market-price comparison: it would show Ekjot about Tk 13 dearer on 2.5 kg.
+- **More visible AI** on Person B's screens: an AI fair price card (B1), an AI carrier suggestion next to Dispatch, and a "paths to a positive batch" line under the economics (B4). All hard-coded and labelled "demo values".
+- **The বাংলা / English switch is built** (top bar). Write every on-screen string as `t('English', 'বাংলা')` and show data with `tf(obj, 'field')` (see CLAUDE.md). Check each screen in both languages.
+
 ---
 
-### B1: List a crop + AI forecast (`/grow/new`), the most important screen
+**Priority if time is short:** B1 → B2 → B4 → B3, then B5.
+
+### B1: List a crop + AI forecast + AI fair price (`/grow/new`), the most important screen
 ```
 Build src/pages/grower/NewListing.jsx (route /grow/new) following CLAUDE.md and the TODO list in its <Stub>.
 A form inside <PhoneFrame>: farmer (a select of growers, plus a "+ Add farmer" option that reveals name + phone
 type [feature phone / no phone] and calls addGrower), crop, kg available, price per kg (Tk), and the farmer's own
-harvest estimate (date input). Validate that the required fields are filled. On submit, call addListing({...}),
+harvest estimate (date input). Directly under the price field, show an "AI fair price suggestion" card with a
+gold "demo values" Badge: local trader offer Tk 30/kg, Ekjot suggested Tk 40–45/kg, Dhaka retail Tk 60/kg, and one
+line: "Suggested from local and Dhaka prices for this crop, so the farmer earns more than a trader sale." Hard-code
+these numbers in the page (no model, no fetch). Validate that the required fields are filled. On submit, call addListing({...}),
 which returns the new batch id, and switch to a result view: "Listing created for <farmer>", then
 <AiForecastCard forecast farmerEstimate> comparing the AI date with the farmer's date and showing the chance of
 filling 50 kg, then a line "The farmer confirms the final harvest date", then buttons "View listing"
@@ -46,19 +60,22 @@ Section 1, Batches table: crop + emoji, grower, KgProgress (compact), AI fill ch
 pickup window, and actions:
 - status 'open' and fill chance < 50 → "Offer next batch / refund" (offerNextBatch) → shows "Households notified".
 - status 'full' or 'labelled' → a carrier quote input (setCarrierQuote, Tk) + a "Dispatch" button (dispatchBatch),
-  disabled until a quote is entered.
+  disabled until a quote is entered. Next to it, a line with a gold "demo values" Badge: "AI suggests: Bus parcel
+  (Tk 6/kg), cheaper than courier for 50 kg." (hard-coded in the page).
 - any other status before 'ready' → "Advance status" (advanceBatch).
 Section 2, Pilot scorecard (a "demo values" gold Badge on the section): 4 tiles from pilotMetrics, each with
 target vs current and a pass/fail Badge: Repeat purchase ≥ 50%; kg fulfilled ≥ 90% (tag SDG 12.3, also show kg
 lost %); farmer net Tk/kg vs local (tag SDG 2.3); contribution on the last 2 trips both positive.
 Section 3, Batch economics: 20 orders × Tk 50 = Tk 1,000 against direct costs of Tk 800 / 1,000 / 1,200, giving
-+200 / 0 / −200 ("illustrative"). Styles in src/pages/ops/ops.css (prefix ops-). Remove the <Stub>.
++200 / 0 / −200 ("illustrative"), and under it one line: "Paths to a positive batch (to be tested): 100 kg
+batches, B2B orders, empty return trucks." Styles in src/pages/ops/ops.css (prefix ops-). Remove the <Stub>.
 Only edit src/pages/ops/. Run npm run build.
 ```
 
 ### B5: Polish and check
 ```
-Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done. Walk the flow
+Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done, in English and
+in বাংলা (switch in the top bar): every string uses t('English', 'বাংলা') and data uses tf(). Walk the flow
 /grow → list a crop → see the forecast → open the listing → /ops → dispatch and advance a batch, and fix anything
 broken or cramped (phone pages at 400 px wide, ops at 1024 px). Check that Reset demo restores everything.
 Run npm run build and report what you changed.
@@ -74,3 +91,14 @@ Add a "Guided demo" to the landing page: a "Start guided demo" button that opens
 per step. This touches shared files (Landing.jsx, App.jsx), so do it on a new branch from the updated main
 and keep the change small.
 ```
+
+---
+
+## Done checklist (Person B)
+
+- [ ] No Stub boxes left on `/grow`, `/grow/new`, `/grow/listing/:id`, `/ops`.
+- [ ] B1 shows the AI fair price card (trader Tk 30 / Ekjot Tk 40–45 / Dhaka Tk 60, demo values) and, after submit, the AI forecast card.
+- [ ] B4: Dispatch is disabled until a carrier quote is typed; the AI bus-parcel suggestion and the "paths to a positive batch" line are there.
+- [ ] Every AI number and scorecard tile says "demo values". Grower pages work at 400 px, ops at 1024 px.
+- [ ] Switch to বাংলা: every grower and ops string is in Bangla (t() / tf()), and nothing overflows.
+- [ ] Reset demo restores everything. `npm run build` passes; `git grep -n "fetch("` finds nothing.

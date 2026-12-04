@@ -6,6 +6,13 @@ The starter is done: routes, shared components, demo data and demo state all wor
 
 **Using Claude / Opus to build:** the project rules for AI agents are in [`CLAUDE.md`](../CLAUDE.md), which Claude Code loads automatically. Ready-to-paste prompts, one per screen, are in [`docs/tasks/PERSON_A_household.md`](tasks/PERSON_A_household.md) and [`docs/tasks/PERSON_B_grower_ops.md`](tasks/PERSON_B_grower_ops.md). Check each screen yourself before committing, and list the tool in the README.
 
+## Review fixes (Dec 4): already decided, build with these
+
+- **Team name is The Kintsugi Crew** everywhere (it matches the registration form). Done in the README, LICENSE, landing page and deck. Never write "Hectors".
+- **The fee stays Tk 50 per order**, matching deck slide 5. Batch detail explains what it covers (A2). Don't add a market-price comparison: it would show Ekjot about Tk 13 dearer on 2.5 kg.
+- **More visible AI** on Person B's screens: an AI fair price card (B1), an AI carrier suggestion next to Dispatch, and a "paths to a positive batch" line under the economics (B4). All hard-coded and labelled "demo values".
+- **The বাংলা / English switch is built** (top bar). Write every on-screen string as `t('English', 'বাংলা')` and show data with `tf(obj, 'field')` (see CLAUDE.md). Check each screen in both languages.
+
 ## Rules (from the Aethermind rulebook)
 
 - **Static only.** No `fetch`, no API, no backend, no database, no AI/ML code until Dec 11 12:00. All data comes from `src/data/mock.js` through `useDemo()`.
@@ -34,7 +41,7 @@ The owner adds the friend as a collaborator: GitHub → repo → Settings → Co
 | Route | Screen | Must show |
 |---|---|---|
 | `/buy` | Open batches | Crop, named grower + village, harvest window, `KgProgress`, price/kg + Tk 50 fee, AI fill chance badge, link to My orders |
-| `/buy/batch/:id` | Batch detail | Grower card, `AiForecastCard`, quantity picker (0.5–5 kg, step 0.5, default 2.5), `PriceBreakdown`, pickup point + window, the 3 dispatch rules |
+| `/buy/batch/:id` | Batch detail | Grower card, `AiForecastCard`, quantity picker (0.5–5 kg, step 0.5, default 2.5), `PriceBreakdown` + "what the Tk 50 fee covers" line, pickup point + window, the 3 dispatch rules |
 | `/buy/checkout/:id?kg=` | Demo deposit | Summary, bKash/Nagad radio (demo), "No money moves" note, refund terms; confirm calls `reserveKg()` and the batch progress goes up |
 | `/buy/orders` | My orders | `StatusTimeline` per order; **underfilled** batch → "Move to next batch / Refund me" (`chooseUnderfillOption`); **shortfall** → "Revised to 2.4 kg, Tk 9 refunded"; ready → link to pickup |
 | `/buy/pickup/:orderId` | Pickup | SMS preview bubble, big QR of `pickupCode`, Confirm receipt → "Received. Jamal has been paid." (`confirmReceipt`) |
@@ -44,9 +51,9 @@ The owner adds the friend as a collaborator: GitHub → repo → Settings → Co
 | Route | Screen | Must show |
 |---|---|---|
 | `/grow` | Leader home | Leader + collection point, listings with farmer, status, booked/50 kg, "feature phone / no phone, listed by leader" badges, "+ List a crop" |
-| `/grow/new` | List a crop | Form: farmer (or + add farmer via `addGrower`), crop, kg, price/kg, farmer's harvest estimate → `addListing()` → result with `AiForecastCard` (AI date vs farmer date, fill chance) |
+| `/grow/new` | List a crop | Form: farmer (or + add farmer via `addGrower`), crop, kg, price/kg, farmer's harvest estimate, **AI fair price suggestion** card (trader Tk 30 / Ekjot Tk 40–45 / Dhaka retail Tk 60 per kg, demo values) → `addListing()` → result with `AiForecastCard` (AI date vs farmer date, fill chance) |
 | `/grow/listing/:id` | Listing status | `KgProgress`, est. households, harvest-day checklist (weigh / grade / QR label), **QR label preview** (grower, harvest date, buying group), settlement ("Paid" when `batch.settled`), `StatusTimeline` |
-| `/ops` | Team dashboard (desktop) | Batch table with fill %, AI fill chance, status; actions: Dispatch (after carrier quote), Offer next batch, Advance status; pilot scorecard tiles (**demo values**) tagged SDG 2.3 / 12.3; Tk 50 × 20 = Tk 1,000 economics panel |
+| `/ops` | Team dashboard (desktop) | Batch table with fill %, AI fill chance, status; actions: Dispatch (after carrier quote, with "AI suggests: Bus parcel Tk 6/kg", demo values), Offer next batch, Advance status; pilot scorecard tiles (**demo values**) tagged SDG 2.3 / 12.3; Tk 50 × 20 = Tk 1,000 economics panel + "paths to a positive batch" line |
 
 ## What's already available (`useDemo()`)
 

@@ -18,40 +18,47 @@ export const PILOT = {
 
 // Batch lifecycle, in order. StatusTimeline and the ops dashboard use this.
 export const BATCH_STEPS = [
-  { key: 'open', label: 'Open for booking' },
-  { key: 'full', label: 'Batch full (50 kg reached)' },
-  { key: 'harvested', label: 'Harvested and weighed' },
-  { key: 'labelled', label: 'Graded and QR-labelled' },
-  { key: 'in_transit', label: 'On the way to Dhaka' },
-  { key: 'ready', label: 'Ready for pickup' },
-  { key: 'collected', label: 'Collected, farmer paid' },
+  { key: 'open', label: 'Open for booking', labelBn: 'বুকিং চলছে' },
+  { key: 'full', label: 'Batch full (50 kg reached)', labelBn: 'ব্যাচ পূর্ণ (৫০ কেজি হয়েছে)' },
+  { key: 'harvested', label: 'Harvested and weighed', labelBn: 'ফসল তোলা ও ওজন করা হয়েছে' },
+  { key: 'labelled', label: 'Graded and QR-labelled', labelBn: 'বাছাই ও QR লেবেল করা হয়েছে' },
+  { key: 'in_transit', label: 'On the way to Dhaka', labelBn: 'ঢাকার পথে' },
+  { key: 'ready', label: 'Ready for pickup', labelBn: 'পিকআপের জন্য প্রস্তুত' },
+  { key: 'collected', label: 'Collected, farmer paid', labelBn: 'সংগ্রহ হয়েছে, কৃষক টাকা পেয়েছেন' },
 ];
 
 export const PAYMENT_METHODS = [
-  { key: 'bkash', label: 'bKash (demo)' },
-  { key: 'nagad', label: 'Nagad (demo)' },
+  { key: 'bkash', label: 'bKash (demo)', labelBn: 'বিকাশ (ডেমো)' },
+  { key: 'nagad', label: 'Nagad (demo)', labelBn: 'নগদ (ডেমো)' },
 ];
 
 export const leader = {
   id: 'l1',
   name: 'Karim',
+  nameBn: 'করিম',
   role: 'Grower leader',
+  roleBn: 'গ্রোয়ার লিডার',
   collectionPoint: 'Village collection point, Bogura cluster (demo)',
+  collectionPointBn: 'গ্রামের সংগ্রহ কেন্দ্র, বগুড়া ক্লাস্টার (ডেমো)',
 };
 
 export const growers = [
-  { id: 'g1', name: 'Rakib', village: 'Bogura cluster (demo)', phone: 'smartphone', listedBy: 'self' },
-  { id: 'g2', name: 'Salma', village: 'Bogura cluster (demo)', phone: 'feature phone', listedBy: 'leader' },
-  { id: 'g3', name: 'Jamal', village: 'Bogura cluster (demo)', phone: 'none', listedBy: 'leader' },
+  { id: 'g1', name: 'Rakib', nameBn: 'রাকিব', village: 'Bogura cluster (demo)', villageBn: 'বগুড়া ক্লাস্টার (ডেমো)', phone: 'smartphone', listedBy: 'self' },
+  { id: 'g2', name: 'Salma', nameBn: 'সালমা', village: 'Bogura cluster (demo)', villageBn: 'বগুড়া ক্লাস্টার (ডেমো)', phone: 'feature phone', listedBy: 'leader' },
+  { id: 'g3', name: 'Jamal', nameBn: 'জামাল', village: 'Bogura cluster (demo)', villageBn: 'বগুড়া ক্লাস্টার (ডেমো)', phone: 'none', listedBy: 'leader' },
 ];
 
 export const pickupPoints = [
   {
     id: 'pp1',
     name: 'Green Court Apartments (demo)',
+    nameBn: 'গ্রিন কোর্ট অ্যাপার্টমেন্টস (ডেমো)',
     area: 'Dhaka',
+    areaBn: 'ঢাকা',
     host: 'Housing committee',
+    hostBn: 'হাউজিং কমিটি',
     spot: 'Ground-floor lobby',
+    spotBn: 'নিচতলার লবি',
   },
 ];
 
@@ -59,6 +66,7 @@ export const batches = [
   {
     id: 'b1',
     crop: 'Bottle gourd',
+    cropBn: 'লাউ',
     emoji: '🥒',
     growerId: 'g1',
     pickupPointId: 'pp1',
@@ -68,13 +76,16 @@ export const batches = [
     status: 'open',
     farmerHarvestEstimate: '2026-12-15',
     harvestWindow: '13–15 Dec',
-    pickupWindow: 'Wed 17 Dec, 6–8 pm',
-    forecast: { harvestDate: '2026-12-14', fillChancePct: 82, confidence: 'Medium' },
+    harvestWindowBn: '১৩–১৫ ডিসেম্বর',
+    pickupWindow: 'Thu 17 Dec, 6–8 pm',
+    pickupWindowBn: 'বৃহস্পতি, ১৭ ডিসেম্বর, সন্ধ্যা ৬–৮টা',
+    forecast: { harvestDate: '2026-12-14', fillChancePct: 82, confidence: 'Medium', confidenceBn: 'মাঝারি' },
     settled: false,
   },
   {
     id: 'b2',
     crop: 'Red amaranth (lal shak)',
+    cropBn: 'লাল শাক',
     emoji: '🥬',
     growerId: 'g2',
     pickupPointId: 'pp1',
@@ -84,14 +95,17 @@ export const batches = [
     status: 'open',
     farmerHarvestEstimate: '2026-12-12',
     harvestWindow: '11–12 Dec',
-    pickupWindow: 'Sat 13 Dec, 6–8 pm',
-    forecast: { harvestDate: '2026-12-12', fillChancePct: 31, confidence: 'Low' },
+    harvestWindowBn: '১১–১২ ডিসেম্বর',
+    pickupWindow: 'Sun 13 Dec, 6–8 pm',
+    pickupWindowBn: 'রবি, ১৩ ডিসেম্বর, সন্ধ্যা ৬–৮টা',
+    forecast: { harvestDate: '2026-12-12', fillChancePct: 31, confidence: 'Low', confidenceBn: 'কম' },
     underfilled: true, // shows the "below 50 kg: next batch or refund" choice
     settled: false,
   },
   {
     id: 'b3',
     crop: 'Green chilli',
+    cropBn: 'কাঁচা মরিচ',
     emoji: '🌶️',
     growerId: 'g3',
     pickupPointId: 'pp1',
@@ -101,8 +115,10 @@ export const batches = [
     status: 'ready',
     farmerHarvestEstimate: '2026-12-08',
     harvestWindow: '7–8 Dec',
-    pickupWindow: 'Wed 10 Dec, 6–8 pm',
-    forecast: { harvestDate: '2026-12-08', fillChancePct: 100, confidence: 'High' },
+    harvestWindowBn: '৭–৮ ডিসেম্বর',
+    pickupWindow: 'Thu 10 Dec, 6–8 pm',
+    pickupWindowBn: 'বৃহস্পতি, ১০ ডিসেম্বর, সন্ধ্যা ৬–৮টা',
+    forecast: { harvestDate: '2026-12-08', fillChancePct: 100, confidence: 'High', confidenceBn: 'বেশি' },
     deliveredKg: 48.5, // harvest shortfall: 1.5 kg short of 50
     settled: false,
   },
@@ -128,4 +144,4 @@ export const pilotMetrics = {
 
 // What a new listing gets as its "AI forecast" in the mockup. In the real
 // product this comes from a model; here it is a fixed demo value.
-export const DEMO_NEW_LISTING_FORECAST = { dayOffset: -1, fillChancePct: 64, confidence: 'Medium' };
+export const DEMO_NEW_LISTING_FORECAST = { dayOffset: -1, fillChancePct: 64, confidence: 'Medium', confidenceBn: 'মাঝারি' };
