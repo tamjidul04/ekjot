@@ -44,9 +44,9 @@ The owner adds the friend as a collaborator: GitHub → repo → Settings → Co
 | Route | Screen | Must show |
 |---|---|---|
 | `/grow` | Leader home | Leader + collection point, listings with farmer, status, booked/50 kg, "feature phone / no phone, listed by leader" badges, "+ List a crop" |
-| `/grow/new` | List a crop | Form: farmer (or + add farmer via `addGrower`), crop, kg, price/kg, farmer's harvest estimate → `addListing()` → result with `AiForecastCard` (AI date vs farmer date, fill chance) |
+| `/grow/new` | List a crop | Form: farmer (or + add farmer via `addGrower`), crop, kg, price/kg, farmer's harvest estimate, **AI fair price suggestion** card (trader Tk 30 / Ekjot Tk 40–45 / Dhaka retail Tk 60 per kg, demo values) → `addListing()` → result with `AiForecastCard` (AI date vs farmer date, fill chance) |
 | `/grow/listing/:id` | Listing status | `KgProgress`, est. households, harvest-day checklist (weigh / grade / QR label), **QR label preview** (grower, harvest date, buying group), settlement ("Paid" when `batch.settled`), `StatusTimeline` |
-| `/ops` | Team dashboard (desktop) | Batch table with fill %, AI fill chance, status; actions: Dispatch (after carrier quote), Offer next batch, Advance status; pilot scorecard tiles (**demo values**) tagged SDG 2.3 / 12.3; Tk 50 × 20 = Tk 1,000 economics panel |
+| `/ops` | Team dashboard (desktop) | Batch table with fill %, AI fill chance, status; actions: Dispatch (after carrier quote, with "AI suggests: Bus parcel Tk 6/kg", demo values), Offer next batch, Advance status; pilot scorecard tiles (**demo values**) tagged SDG 2.3 / 12.3; Tk 50 × 20 = Tk 1,000 economics panel + "paths to a positive batch" line |
 
 ## What's already available (`useDemo()`)
 

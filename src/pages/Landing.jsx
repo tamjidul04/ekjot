@@ -29,7 +29,7 @@ export default function Landing() {
   return (
     <div className="landing desktop-page">
       <section className="landing-hero">
-        <div className="eyebrow">Farm-to-city group buying · Team Hectors</div>
+        <div className="eyebrow">Farm-to-city group buying · The Kintsugi Crew</div>
         <h1>Neighborhoods book a farmer’s vegetables before harvest</h1>
         <p className="muted">
           Ekjot turns neighbors’ advance bookings into one shipment from a named grower to a shared pickup point in Dhaka.

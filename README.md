@@ -3,7 +3,7 @@
 **Neighborhoods book a farmer's vegetables before harvest.**
 Ekjot turns neighbors' advance bookings into one shipment from a named grower to a shared pickup point in Dhaka. Growers see committed demand before they pick; households know who grew their food.
 
-Team **Hectors** · Aethermind 2026 · Agriculture / Agritech track · UN SDG targets **2.3** (small-scale producer income) and **12.3** (post-harvest food loss).
+**The Kintsugi Crew** · Aethermind 2026 · Agriculture / Agritech track · UN SDG targets **2.3** (small-scale producer income) and **12.3** (post-harvest food loss).
 
 > **This is a static frontend mockup.** All names, prices, dates and AI forecasts are hard-coded demo values in `src/data/mock.js`. There is no backend, database, API, payment integration or AI model in this repository (Aethermind rulebook §3.2 and §5.3).
 
@@ -54,4 +54,4 @@ The full build plan and screen specs are in [docs/MOCKUP_PLAN.md](docs/MOCKUP_PL
 
 ## License
 
-[MIT](LICENSE) © 2026 Team Hectors
+[MIT](LICENSE) © 2026 The Kintsugi Crew
