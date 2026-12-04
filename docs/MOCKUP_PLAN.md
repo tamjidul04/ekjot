@@ -11,7 +11,7 @@ The starter is done: routes, shared components, demo data and demo state all wor
 - **Team name is The Kintsugi Crew** everywhere (it matches the registration form). Done in the README, LICENSE, landing page and deck. Never write "Hectors".
 - **The fee stays Tk 50 per order**, matching deck slide 5. Batch detail explains what it covers (A2). Don't add a market-price comparison: it would show Ekjot about Tk 13 dearer on 2.5 kg.
 - **More visible AI** on Person B's screens: an AI fair price card (B1), an AI carrier suggestion next to Dispatch, and a "paths to a positive batch" line under the economics (B4). All hard-coded and labelled "demo values".
-- **Bangla labels are optional.** Skip them if time is short and mention them in the video.
+- **The বাংলা / English switch is built** (top bar). Write every on-screen string as `t('English', 'বাংলা')` and show data with `tf(obj, 'field')` (see CLAUDE.md). Check each screen in both languages.
 
 ## Rules (from the Aethermind rulebook)
 

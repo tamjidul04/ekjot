@@ -10,7 +10,7 @@ Paste **one prompt at a time**. After each one, check the screen in the browser,
 - **Team name is The Kintsugi Crew** everywhere (it matches the registration form). Done in the README, LICENSE, landing page and deck. Never write "Hectors".
 - **The fee stays Tk 50 per order**, matching deck slide 5. Batch detail explains what it covers (A2). Don't add a market-price comparison: it would show Ekjot about Tk 13 dearer on 2.5 kg.
 - **More visible AI** on Person B's screens: an AI fair price card (B1), an AI carrier suggestion next to Dispatch, and a "paths to a positive batch" line under the economics (B4). All hard-coded and labelled "demo values".
-- **Bangla labels are optional.** Skip them if time is short and mention them in the video.
+- **The বাংলা / English switch is built** (top bar). Write every on-screen string as `t('English', 'বাংলা')` and show data with `tf(obj, 'field')` (see CLAUDE.md). Check each screen in both languages.
 
 ---
 
@@ -74,7 +74,8 @@ Only edit src/pages/ops/. Run npm run build.
 
 ### B5: Polish and check
 ```
-Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done. Walk the flow
+Review every page in src/pages/grower/ and src/pages/ops/ against CLAUDE.md's definition of done, in English and
+in বাংলা (switch in the top bar): every string uses t('English', 'বাংলা') and data uses tf(). Walk the flow
 /grow → list a crop → see the forecast → open the listing → /ops → dispatch and advance a batch, and fix anything
 broken or cramped (phone pages at 400 px wide, ops at 1024 px). Check that Reset demo restores everything.
 Run npm run build and report what you changed.
@@ -99,4 +100,5 @@ and keep the change small.
 - [ ] B1 shows the AI fair price card (trader Tk 30 / Ekjot Tk 40–45 / Dhaka Tk 60, demo values) and, after submit, the AI forecast card.
 - [ ] B4: Dispatch is disabled until a carrier quote is typed; the AI bus-parcel suggestion and the "paths to a positive batch" line are there.
 - [ ] Every AI number and scorecard tile says "demo values". Grower pages work at 400 px, ops at 1024 px.
+- [ ] Switch to বাংলা: every grower and ops string is in Bangla (t() / tf()), and nothing overflows.
 - [ ] Reset demo restores everything. `npm run build` passes; `git grep -n "fetch("` finds nothing.

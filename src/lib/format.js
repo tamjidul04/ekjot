@@ -1,16 +1,32 @@
-// Small formatting helpers shared by all pages.
+// Small formatting helpers shared by all pages. They follow the language switch
+// (LangProvider calls setFormatLang), so Bangla mode gets Bangla digits and units.
 
-export const tk = (n) => `Tk ${Math.round(n).toLocaleString('en-US')}`;
+let LANG = 'en';
+export const setFormatLang = (lang) => { LANG = lang; };
 
-export const kg = (n) => `${Number.isInteger(n) ? n : n.toFixed(1)} kg`;
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+/** Any number or string with digits -> Bangla digits in Bangla mode. */
+export const num = (s) => (LANG === 'bn' ? String(s).replace(/[0-9]/g, (d) => BN_DIGITS[d]) : String(s));
 
-export const pct = (n) => `${Math.round(n)}%`;
+export const tk = (n) => {
+  const s = Math.round(n).toLocaleString('en-US');
+  return LANG === 'bn' ? `৳${num(s)}` : `Tk ${s}`;
+};
 
-// '2026-12-14' -> '14 Dec'
+export const kg = (n) => {
+  const s = Number.isInteger(n) ? String(n) : n.toFixed(1);
+  return LANG === 'bn' ? `${num(s)} কেজি` : `${s} kg`;
+};
+
+export const pct = (n) => num(`${Math.round(n)}%`);
+
+// '2026-12-14' -> '14 Dec' (English) or '১৪ ডিসেম্বর' (Bangla)
 export const shortDate = (iso) => {
   if (!iso) return '';
   const d = new Date(`${iso}T00:00:00`);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return LANG === 'bn'
+    ? d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long' })
+    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 };
 
 // Days between two ISO dates (b - a).

@@ -15,7 +15,8 @@ Ekjot is a **static Round 1 frontend mockup** for the Aethermind 2026 competitio
 - Vite + React 19 (JSX), `react-router-dom` **HashRouter**, plain CSS, `qrcode.react`. Don't add other dependencies without asking the user.
 - State: `src/state/DemoContext.jsx` → `useDemo()` gives `batches, orders, growers, PILOT, BATCH_STEPS, pilotMetrics, leader, carrierQuoteTk`, the getters `getBatch / getGrower / getOrder / getPickupPoint / ordersForBatch`, and the actions `reserveKg, chooseUnderfillOption, confirmReceipt, addListing, addGrower, advanceBatch, dispatchBatch, offerNextBatch, setCarrierQuote, resetDemo`.
 - Components (`src/components/index.jsx`): `PhoneFrame, Button (to= → Link), Card (tone), Badge (tone), KgProgress, StatusTimeline, AiForecastCard, PriceBreakdown, Stub`.
-- Helpers: `src/lib/format.js` → `tk(), kg(), pct(), shortDate(), daysBetween(), addDays()`.
+- Helpers: `src/lib/format.js` → `tk(), kg(), pct(), shortDate(), num(), daysBetween(), addDays()`. They switch to Bangla digits and units on their own.
+- **Language (বাংলা / English):** `src/state/LangContext.jsx` → `const { t, tf, lang } = useLang();`. Every on-screen string in a page is `t('English', 'বাংলা')` (natural, plain Bangla). Data names come through `tf(obj, 'field')`: `tf(batch, 'crop')`, `tf(grower, 'name')`, `tf(grower, 'village')`, `tf(point, 'name')`, `tf(point, 'spot')`, `tf(batch, 'harvestWindow')`, `tf(batch, 'pickupWindow')`, `tf(step, 'label')`, `tf(method, 'label')`, `tf(leader, 'collectionPoint')`. Numbers inside strings go through `num()`. Keep AI, QR, SDG and bKash/Nagad in Latin letters only where Bangla readers normally do.
 - Styling: CSS variables in `src/styles/tokens.css` (`--green #123E35`, `--cream`, `--terra`, `--gold`, `--pale`; Georgia headings, Arial body). Page CSS goes in a file next to the page, e.g. `src/pages/household/household.css`, with classes prefixed by the folder (`hh-`, `gr-`, `ops-`).
 
 ## Ownership (avoid merge conflicts)
@@ -28,7 +29,8 @@ Ekjot is a **static Round 1 frontend mockup** for the Aethermind 2026 competitio
 2. Household and grower pages render inside `<PhoneFrame>` and look right at 400 px wide. Ops is a desktop layout that still works at 1024 px.
 3. Actions really change the demo state (for example, booking moves `KgProgress`), and **Reset demo** restores the start state.
 4. `npm run build` passes with no errors, and the browser console has no warnings or errors.
-5. Copy stays short and plain, keeps hedges such as "demo", "proposed" and "estimate", and makes no claims about real results.
+5. Switching to **বাংলা** in the top bar translates every string on the page (no English left except brand names), and nothing overflows.
+6. Copy stays short and plain, keeps hedges such as "demo", "proposed" and "estimate", and makes no claims about real results.
 
 ## Workflow
 - Work on the owner's branch. Commit small steps with clear messages and run `npm run build` before each commit.
