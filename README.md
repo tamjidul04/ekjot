@@ -50,6 +50,11 @@ The full build plan and screen specs are in [docs/MOCKUP_PLAN.md](docs/MOCKUP_PL
 - **OpenAI Codex CLI** wrote the grower and ops screens.
 - **Claude Code (Anthropic)** wrote the household screens, the বাংলা / English and Phone / Desktop switches, and the Dec 5 fixes. It also generated the project setup, shared components, demo data, demo state and page stubs.
 - **Anthropic Claude** helped plan the mockup, write the screen prompts and prepare the pitch deck.
+- **Pitch video:**
+  - The voiceover is AI-generated with Microsoft Edge neural text-to-speech (en-US-AndrewMultilingualNeural) through the open-source **edge-tts** library.
+  - The intro footage is AI-generated with **Google Veo 3** (via Gemini) and labelled on screen.
+  - The demo scenes are frame-by-frame captures of the live mockup in headless Chrome.
+  - **Claude Code** wrote the pipeline that times the scenes, captures the frames, animates the cards and assembles the video with **ffmpeg**. The pipeline is not part of this repo.
 - Libraries: [React](https://react.dev), [React Router](https://reactrouter.com), [qrcode.react](https://github.com/zpao/qrcode.react), built with [Vite](https://vite.dev).
 - **Playwright** was used for local browser checks in English and Bangla.
 
