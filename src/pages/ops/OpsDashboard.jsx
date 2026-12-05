@@ -6,10 +6,11 @@ import { useLang } from '../../state/LangContext.jsx';
 import { cropDetails } from '../grower/cropDetails.js';
 import './ops.css';
 
-function DispatchForm({ batchId }) {
+function DispatchForm({ batchId, activeQuote, activateQuote }) {
   const { carrierQuoteTk, setCarrierQuote, dispatchBatch } = useDemo();
   const { t } = useLang();
-  const quote = Number(carrierQuoteTk);
+  const quoteValue = activeQuote ? carrierQuoteTk : '';
+  const quote = Number(quoteValue);
   const canDispatch = Number.isFinite(quote) && quote > 0;
   const quoteId = `ops-quote-${batchId}`;
 
@@ -30,8 +31,11 @@ function DispatchForm({ batchId }) {
           min="0.01"
           step="any"
           inputMode="decimal"
-          value={carrierQuoteTk}
-          onChange={(event) => setCarrierQuote(event.target.value)}
+          value={quoteValue}
+          onChange={(event) => {
+            activateQuote(batchId);
+            setCarrierQuote(event.target.value);
+          }}
           required
         />
         <Button type="submit" disabled={!canDispatch}>{t('Dispatch', 'পাঠান')}</Button>
@@ -47,7 +51,7 @@ function DispatchForm({ batchId }) {
   );
 }
 
-function BatchActions({ batch }) {
+function BatchActions({ batch, quoteBatchId, activateQuote }) {
   const { growers, BATCH_STEPS, offerNextBatch, advanceBatch } = useDemo();
   const { t } = useLang();
   const [offeredForDemo, setOfferedForDemo] = useState(null);
@@ -56,7 +60,7 @@ function BatchActions({ batch }) {
 
   if (batch.status === 'open' && batch.forecast.fillChancePct < 50) {
     if (offeredForDemo === demo) {
-      return <span className="ops-notified" role="status"><Badge tone="ok">{t('Households notified', 'পরিবারগুলোকে জানানো হয়েছে')}</Badge></span>;
+      return <span role="status"><Badge tone="ok">{t('Households notified', 'পরিবারগুলোকে জানানো হয়েছে')}</Badge></span>;
     }
 
     return (
@@ -70,7 +74,7 @@ function BatchActions({ batch }) {
   }
 
   if (batch.status === 'full' || batch.status === 'labelled') {
-    return <DispatchForm batchId={batch.id} />;
+    return <DispatchForm batchId={batch.id} activeQuote={quoteBatchId === batch.id} activateQuote={activateQuote} />;
   }
 
   const stepIndex = BATCH_STEPS.findIndex((step) => step.key === batch.status);
@@ -87,6 +91,7 @@ function BatchActions({ batch }) {
 function BatchTable() {
   const { batches, BATCH_STEPS, getGrower } = useDemo();
   const { t, tf } = useLang();
+  const [quoteBatchId, setQuoteBatchId] = useState(null);
 
   return (
     <section aria-labelledby="ops-batches-title">
@@ -105,7 +110,7 @@ function BatchTable() {
             <tr>
               <th scope="col">{t('Crop and farmer', 'ফসল ও কৃষক')}</th>
               <th scope="col">{t('Booked', 'বুক হয়েছে')}</th>
-              <th scope="col">{t('AI fill chance', 'AI অনুযায়ী পূর্ণ হওয়ার সম্ভাবনা')}</th>
+              <th scope="col">{t('AI fill chance', 'ব্যাচ পূরণের AI অনুমান')}</th>
               <th scope="col">{t('Status', 'অবস্থা')}</th>
               <th scope="col">{t('Pickup window', 'সংগ্রহের সময়')}</th>
               <th scope="col">{t('Actions', 'করণীয়')}</th>
@@ -138,7 +143,7 @@ function BatchTable() {
                   </td>
                   <td><Badge tone={batch.settled ? 'ok' : 'default'}>{tf(status, 'label')}</Badge></td>
                   <td>{tf(batch, 'pickupWindow')}</td>
-                  <td><BatchActions batch={batch} /></td>
+                  <td><BatchActions batch={batch} quoteBatchId={quoteBatchId} activateQuote={setQuoteBatchId} /></td>
                 </tr>
               );
             })}

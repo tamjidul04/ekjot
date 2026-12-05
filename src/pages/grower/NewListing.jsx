@@ -103,18 +103,20 @@ function NewListingForm({ onCreate }) {
             {[...crops.values()].map((batch) => <option key={batch.crop} value={batch.crop}>{tf(batch, 'crop')}</option>)}
           </select>
         </div>
-        <div>
-          <label htmlFor="gr-quantity">{t('Available quantity (kg)', 'বিক্রির জন্য পরিমাণ (কেজি)')}</label>
-          <input id="gr-quantity" name="quantity" type="number" min="0.01" step="any" inputMode="decimal" required />
-        </div>
-        <div>
-          <label htmlFor="gr-price">{t('Price per kg (Tk)', 'প্রতি কেজির দাম (টাকা)')}</label>
-          <input id="gr-price" name="price" type="number" min="0.01" step="any" inputMode="decimal" required />
+        <div className="gr-listing-fields">
+          <div>
+            <label htmlFor="gr-quantity">{t('Available quantity (kg)', 'বিক্রির জন্য পরিমাণ (কেজি)')}</label>
+            <input id="gr-quantity" name="quantity" type="number" min="0.01" step="any" inputMode="decimal" required />
+          </div>
+          <div>
+            <label htmlFor="gr-price">{t('Price per kg (Tk)', 'প্রতি কেজির দাম (টাকা)')}</label>
+            <input id="gr-price" name="price" type="number" min="0.01" step="any" inputMode="decimal" required />
+          </div>
         </div>
         <FairPriceSuggestion />
         <div>
           <label htmlFor="gr-harvest-date">{t('Farmer’s estimated harvest date', 'কৃষকের ধারণায় ফসল তোলার তারিখ')}</label>
-          <input id="gr-harvest-date" name="harvestDate" type="date" required />
+          <input id="gr-harvest-date" name="harvestDate" type="date" max="9999-12-31" required />
         </div>
       </Card>
       {showError && (
