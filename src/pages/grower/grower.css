@@ -1,0 +1,83 @@
+.gr-flush {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gr-card-heading,
+.gr-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.gr-card-heading {
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+}
+
+.gr-card-heading h2 {
+  margin: 0;
+}
+
+.gr-actions .btn {
+  flex: 1 1 145px;
+  text-align: center;
+}
+
+.gr-farmer-fields {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--cream);
+}
+
+.gr-farmer-fields legend {
+  padding: 0 var(--s-1);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gr-fair-price.card {
+  border-color: #ddc68f;
+  background: #fbf5e6;
+}
+
+.gr-fair-price h2 {
+  font-size: 17px;
+}
+
+.gr-fair-price p {
+  margin: var(--s-3) 0 0;
+}
+
+.gr-facts {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.gr-facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.gr-facts dt {
+  color: var(--muted);
+}
+
+.gr-facts dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+.gr-form-error {
+  margin: 0;
+  color: var(--terra);
+  font-weight: 700;
+}
