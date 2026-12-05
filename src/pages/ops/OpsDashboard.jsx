@@ -198,10 +198,10 @@ function PilotScorecard() {
       key: 'farmer',
       label: t('Farmer net per kg', 'প্রতি কেজিতে কৃষকের নিট আয়'),
       current: perKg(farmerNetTkPerKg),
-      target: t('Above comparable local sale', 'তুলনীয় স্থানীয় বিক্রির চেয়ে বেশি'),
+      target: t('Match or exceed a comparable local sale', 'তুলনীয় স্থানীয় বিক্রির সমান বা বেশি'),
       note: t(`Comparable local net: ${perKg(localNetTkPerKg)}`, `তুলনীয় স্থানীয় বিক্রিতে নিট আয় ${perKg(localNetTkPerKg)}`),
       sdg: t(`SDG ${num('2.3')}`, `SDG ${num('2.3')}`),
-      pass: farmerNetTkPerKg > localNetTkPerKg,
+      pass: farmerNetTkPerKg >= localNetTkPerKg,
     },
     {
       key: 'trips',
