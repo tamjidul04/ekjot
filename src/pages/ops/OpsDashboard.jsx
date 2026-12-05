@@ -73,6 +73,15 @@ function BatchActions({ batch, quoteBatchId, activateQuote }) {
     );
   }
 
+  // Dispatch rule: an open batch waits for bookings; it becomes full only at 50 kg.
+  if (batch.status === 'open') {
+    return (
+      <span className="muted small">
+        {t(`Taking bookings until ${kg(batch.thresholdKg)}`, `${kg(batch.thresholdKg)} না হওয়া পর্যন্ত বুকিং চলছে`)}
+      </span>
+    );
+  }
+
   if (batch.status === 'full' || batch.status === 'labelled') {
     return <DispatchForm batchId={batch.id} activeQuote={quoteBatchId === batch.id} activateQuote={activateQuote} />;
   }

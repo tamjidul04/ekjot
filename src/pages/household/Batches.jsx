@@ -30,9 +30,7 @@ export default function Batches() {
                 <div className="hh-crop">{b.emoji} {tf(b, 'crop')}</div>
                 <div className="hh-sub">{t('Grown by', 'চাষি:')} {tf(grower, 'name')} · {tf(grower, 'village')}</div>
               </div>
-              {b.status === 'full'
-                ? <Badge tone="ok">{t('Batch full', 'ব্যাচ পূর্ণ')}</Badge>
-                : <Badge tone="gold">{t(`AI: ${pct(b.forecast.fillChancePct)} likely to fill`, `AI: পূর্ণ হওয়ার সম্ভাবনা ${pct(b.forecast.fillChancePct)}`)}</Badge>}
+              {b.status === 'full' && <Badge tone="ok">{t('Batch full', 'ব্যাচ পূর্ণ')}</Badge>}
             </div>
             <dl className="hh-facts">
               <div><dt>{t('Harvest', 'ফসল তোলা')}</dt><dd>{tf(b, 'harvestWindow')}</dd></div>
@@ -41,6 +39,13 @@ export default function Batches() {
               <div><dt>{t('Fee', 'ফি')}</dt><dd>{t(`${tk(PILOT.feeTk)} per order`, `প্রতি অর্ডারে ${tk(PILOT.feeTk)}`)}</dd></div>
             </dl>
             <KgProgress booked={b.bookedKg} threshold={b.thresholdKg} />
+            {b.status === 'open' && (
+              <div className="hh-ai-line">
+                <span>{t(<>AI: <strong>{pct(b.forecast.fillChancePct)}</strong> likely to fill</>,
+                         <>AI: পূর্ণ হওয়ার সম্ভাবনা <strong>{pct(b.forecast.fillChancePct)}</strong></>)}</span>
+                <Badge tone="gold">{t('demo values', 'ডেমো মান')}</Badge>
+              </div>
+            )}
           </Card>
         );
       })}

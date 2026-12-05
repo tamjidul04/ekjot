@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import * as mock from '../data/mock.js';
 import { addDays } from '../lib/format.js';
 
-const STORAGE_KEY = 'ekjot-demo-v2'; // v2 adds the Bangla fields
+const STORAGE_KEY = 'ekjot-demo-v3'; // v2 added the Bangla fields; v3 adds batch b4 (ready to dispatch)
 const DemoContext = createContext(null);
 
 const initialState = () => ({
@@ -107,8 +107,12 @@ export function DemoProvider({ children }) {
       },
 
       // ---- Ekjot team (ops) actions ----
-      /** Move a batch one step along BATCH_STEPS (full → harvested → … → ready). */
-      advanceBatch: (batchId) => updateBatch(batchId, (b) => ({ ...b, status: nextStatus(b.status) })),
+      /**
+       * Move a batch one step along BATCH_STEPS (full → harvested → … → ready).
+       * An open batch only becomes full by reaching the 50 kg threshold, never by this action.
+       */
+      advanceBatch: (batchId) => updateBatch(batchId, (b) =>
+        (b.status === 'open' && b.bookedKg < b.thresholdKg ? b : { ...b, status: nextStatus(b.status) })),
       /** Dispatch: mark a full or labelled batch as on the way to Dhaka. */
       dispatchBatch: (batchId) => updateBatch(batchId, (b) => ({ ...b, status: 'in_transit' })),
       /** Underfilled batch: offer households the next batch or a refund. */

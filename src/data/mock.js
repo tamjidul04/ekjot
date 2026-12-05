@@ -122,6 +122,26 @@ export const batches = [
     deliveredKg: 48.5, // harvest shortfall: 1.5 kg short of 50
     settled: false,
   },
+  {
+    // Reached 50 kg, harvested and QR-labelled: the ops dashboard dispatches this one.
+    id: 'b4',
+    crop: 'Brinjal (begun)',
+    cropBn: 'বেগুন',
+    emoji: '🍆',
+    growerId: 'g2',
+    pickupPointId: 'pp1',
+    priceTkPerKg: 40,
+    bookedKg: 50,
+    thresholdKg: 50,
+    status: 'labelled',
+    farmerHarvestEstimate: '2026-12-09',
+    harvestWindow: '8–9 Dec',
+    harvestWindowBn: '৮–৯ ডিসেম্বর',
+    pickupWindow: 'Fri 11 Dec, 6–8 pm',
+    pickupWindowBn: 'শুক্র, ১১ ডিসেম্বর, সন্ধ্যা ৬–৮টা',
+    forecast: { harvestDate: '2026-12-09', fillChancePct: 100, confidence: 'High', confidenceBn: 'বেশি' },
+    settled: false,
+  },
 ];
 
 // Orders that belong to the demo household ("you").

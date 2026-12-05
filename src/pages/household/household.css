@@ -12,6 +12,7 @@
 .hh-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--s-3); font-size: 13px; margin: 0; }
 .hh-facts dt { color: var(--muted); }
 .hh-facts dd { margin: 0 0 4px; font-weight: 700; }
+.hh-ai-line { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); font-size: 13px; color: #6b4d0f; }
 .hh-empty { text-align: center; color: var(--muted); padding: var(--s-5) 0; }
 
 /* Batch detail */

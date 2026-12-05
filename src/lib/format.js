@@ -29,12 +29,15 @@ export const shortDate = (iso) => {
     : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 };
 
+// Date maths on calendar dates uses UTC throughout, so the result does not
+// shift by a day in time zones ahead of UTC (Dhaka is UTC+6).
 // Days between two ISO dates (b - a).
 export const daysBetween = (a, b) =>
-  Math.round((new Date(`${b}T00:00:00`) - new Date(`${a}T00:00:00`)) / 86400000);
+  Math.round((new Date(`${b}T00:00:00Z`) - new Date(`${a}T00:00:00Z`)) / 86400000);
 
+// '2026-12-16', -1 -> '2026-12-15'
 export const addDays = (iso, days) => {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + days);
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 };

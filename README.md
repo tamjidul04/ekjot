@@ -48,7 +48,8 @@ The full build plan and screen specs are in [docs/MOCKUP_PLAN.md](docs/MOCKUP_PL
 ## AI tools and third-party software (rulebook §7.2)
 
 - **OpenAI Codex CLI** wrote the grower and ops screens.
-- **Anthropic Claude** helped plan the mockup, write the screen prompts and prepare the pitch deck. Claude Code generated the project setup, shared components, demo data, demo state and page stubs.
+- **Claude Code (Anthropic)** wrote the household screens, the বাংলা / English and Phone / Desktop switches, and the Dec 5 fixes. It also generated the project setup, shared components, demo data, demo state and page stubs.
+- **Anthropic Claude** helped plan the mockup, write the screen prompts and prepare the pitch deck.
 - Libraries: [React](https://react.dev), [React Router](https://reactrouter.com), [qrcode.react](https://github.com/zpao/qrcode.react), built with [Vite](https://vite.dev).
 - **Playwright** was used for local browser checks in English and Bangla.
 
