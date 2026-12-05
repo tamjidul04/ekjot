@@ -1,0 +1,238 @@
+.ops-dashboard {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.ops-dashboard h1 {
+  margin: 0;
+}
+
+.ops-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.ops-section-head h2 {
+  margin: 0;
+}
+
+.ops-table-wrap {
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.ops-table-wrap:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ops-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 14px;
+}
+
+.ops-col-crop { width: 16%; }
+.ops-col-booked { width: 17%; }
+.ops-col-ai { width: 12%; }
+.ops-col-status { width: 15%; }
+.ops-col-pickup { width: 15%; }
+
+.ops-table th,
+.ops-table td {
+  padding: var(--s-3);
+  overflow-wrap: anywhere;
+}
+
+.ops-table thead {
+  color: var(--cream);
+  background: var(--green);
+}
+
+.ops-table tbody :is(th, td) {
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.ops-table .badge {
+  white-space: normal;
+}
+
+.ops-table .kg-progress {
+  margin-top: var(--s-1);
+}
+
+.ops-table .kg-progress .track {
+  height: 6px;
+}
+
+.ops-table .kg-progress .meta {
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
+  font-size: 12px;
+}
+
+.ops-crop {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.ops-farmer {
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.ops-forecast {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.ops-table .btn {
+  padding: 7px 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.ops-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2);
+}
+
+.ops-quote input {
+  padding: 6px 8px;
+}
+
+.ops-carrier {
+  margin-top: var(--s-2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ops-carrier p {
+  margin: var(--s-1) 0 0;
+}
+
+.ops-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.ops-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+.ops-metric h3,
+.ops-metric p,
+.ops-metric dl {
+  margin: 0;
+}
+
+.ops-metric dl {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.ops-metric dt,
+.ops-cost dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ops-metric dd,
+.ops-cost dd {
+  margin: 0;
+}
+
+.ops-metric-value {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.ops-metric-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding-top: var(--s-1);
+  margin-top: auto;
+}
+
+.ops-economics {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ops-fee {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+}
+
+.ops-fee strong {
+  font-size: 18px;
+}
+
+.ops-costs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.ops-cost {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.ops-cost dd {
+  font-weight: 700;
+}
+
+.ops-negative {
+  color: var(--terra);
+}
+
+.ops-economics p {
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .ops-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ops-cost {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .ops-metrics,
+  .ops-costs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-cost {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
