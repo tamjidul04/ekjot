@@ -47,10 +47,10 @@ The full build plan and screen specs are in [docs/MOCKUP_PLAN.md](docs/MOCKUP_PL
 
 ## AI tools and third-party software (rulebook §7.2)
 
-- **Claude Code (Anthropic)** generated the starter scaffold: project setup, shared components, demo data, demo state and the page stubs. It also helped prepare the pitch deck.
+- **OpenAI Codex CLI** wrote the grower and ops screens.
+- **Anthropic Claude** helped plan the mockup, write the screen prompts and prepare the pitch deck. Claude Code generated the project setup, shared components, demo data, demo state and page stubs.
 - Libraries: [React](https://react.dev), [React Router](https://reactrouter.com), [qrcode.react](https://github.com/zpao/qrcode.react), built with [Vite](https://vite.dev).
-- **Claude (Opus) in Claude Code** implements the screens from the prompts in [`docs/tasks/`](docs/tasks/), following the rules in [`CLAUDE.md`](CLAUDE.md). The team reviews and tests every screen.
-- *Add any other AI tools you use here.*
+- **Playwright** was used for local browser checks in English and Bangla.
 
 ## License
 
